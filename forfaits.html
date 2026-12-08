@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandaz — Forfaits et tarifs</title>
+<meta name="description" content="Mandaz : le logiciel de gestion de mandats pour travailleurs autonomes. Planifiez vos revenus, priorisez les clients qui paient bien et facturez en quelques clics.">
+<style>
+  :root{
+    --fond:#F4F6F5; --surface:#FFFFFF; --encre:#22302C; --encre2:#5A6B65;
+    --vert:#1F6B4A; --vert-fonce:#17533A; --vert-pale:#E4F0EA; --ambre:#B07A18; --ambre-pale:#F7EEDC;
+    --ligne:#DDE4E1; --texte-bouton:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --fond:#141A18; --surface:#1D2623; --encre:#E6EDEA; --encre2:#9AADA6;
+      --vert:#4DB886; --vert-fonce:#3FA374; --vert-pale:#1F3A2F; --ambre:#E0A84A; --ambre-pale:#3A2F18;
+      --ligne:#2F3C37; --texte-bouton:#0F1A15;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--fond); color:var(--encre); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;}
+  h1,h2,h3,.prix{font-family:Georgia,"Times New Roman",serif;}
+  a{color:var(--vert);}
+  .conteneur{max-width:1040px; margin:0 auto; padding:0 16px;}
+
+  /* En-tête */
+  .haut{padding:16px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .marque{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--encre);}
+  .marque svg{flex:none;}
+  .marque b{font:700 26px Georgia,"Times New Roman",serif;}
+  .langue{display:flex; border:1px solid var(--ligne); border-radius:99px; overflow:hidden; background:var(--surface);}
+  .langue button{font:inherit; font-size:13px; font-weight:600; border:none; background:none; color:var(--encre2); padding:6px 14px; cursor:pointer;}
+  .langue button.actif{background:var(--vert); color:var(--texte-bouton);}
+
+  /* Introduction */
+  .intro{text-align:center; padding:34px 0 26px;}
+  .intro h1{font-size:clamp(30px,5vw,46px); line-height:1.15; color:var(--vert); margin-bottom:10px;}
+  .intro .slogan{font:italic 22px Georgia,serif; color:var(--ambre); margin-bottom:16px;}
+  .intro p.texte{max-width:640px; margin:0 auto; color:var(--encre2); font-size:17px;}
+
+  /* Sélecteurs */
+  .selecteurs{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin:26px 0 22px;}
+  .bascule{display:flex; border:1px solid var(--ligne); border-radius:12px; overflow:hidden; background:var(--surface);}
+  .bascule button{font:inherit; font-weight:600; font-size:14.5px; border:none; background:none; color:var(--encre2); padding:10px 18px; cursor:pointer;}
+  .bascule button.actif{background:var(--vert-pale); color:var(--vert); box-shadow:inset 0 -3px 0 var(--vert);}
+
+  /* Forfaits */
+  .forfaits{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; align-items:stretch;}
+  .forfait{background:var(--surface); border:1px solid var(--ligne); border-radius:16px; padding:26px 24px; display:flex; flex-direction:column; position:relative;}
+  .forfait.vedette{border:2px solid var(--vert); box-shadow:0 8px 30px rgba(31,107,74,.14);}
+  .ruban{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--vert); color:var(--texte-bouton); font-size:12.5px; font-weight:700; padding:4px 14px; border-radius:99px; white-space:nowrap;}
+  .forfait h3{font-size:20px; margin-bottom:4px;}
+  .forfait .sous{color:var(--encre2); font-size:14px; min-height:42px;}
+  .prix{font-size:44px; color:var(--vert); margin:14px 0 2px; line-height:1;}
+  .prix small{font:500 15px system-ui,sans-serif; color:var(--encre2);}
+  .equiv{font-size:13.5px; color:var(--encre2); min-height:22px; margin-bottom:16px;}
+  .equiv b{color:var(--ambre);}
+  .btn{display:block; text-align:center; text-decoration:none; font-weight:700; border-radius:10px; padding:12px 16px; border:2px solid var(--vert); background:var(--vert); color:var(--texte-bouton); margin-top:auto;}
+  .btn:hover{background:var(--vert-fonce); border-color:var(--vert-fonce);}
+  .btn.contour{background:transparent; color:var(--vert);}
+  .btn.contour:hover{background:var(--vert-pale);}
+  .petit-texte{font-size:12.5px; color:var(--encre2); text-align:center; margin-top:10px; min-height:18px;}
+
+  /* Fonctionnalités */
+  section{padding:46px 0 0;}
+  h2.titre{font-size:28px; text-align:center; margin-bottom:6px;}
+  .lead{text-align:center; color:var(--encre2); margin-bottom:24px;}
+  .fonctions{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px;}
+  .fonction{background:var(--surface); border:1px solid var(--ligne); border-radius:12px; padding:16px 18px; display:flex; gap:12px;}
+  .fonction .coche{flex:none; width:26px; height:26px; border-radius:50%; background:var(--vert); display:grid; place-items:center;}
+  .fonction .coche svg{width:14px; height:14px;}
+  .fonction h4{font-size:15.5px; margin-bottom:2px;}
+  .fonction p{font-size:14px; color:var(--encre2);}
+  .fonction.comptable{border-color:var(--ambre); background:var(--ambre-pale);}
+  .fonction.comptable .coche{background:var(--ambre);}
+
+  /* FAQ */
+  .faq{max-width:760px; margin:0 auto; display:grid; gap:10px;}
+  details{background:var(--surface); border:1px solid var(--ligne); border-radius:12px; padding:14px 18px;}
+  summary{cursor:pointer; font-weight:600;}
+  details p{margin-top:8px; color:var(--encre2); font-size:15px;}
+
+  /* Appel final et pied */
+  .final{margin-top:50px; background:var(--vert); color:var(--texte-bouton); border-radius:18px; padding:34px 22px; text-align:center;}
+  .final h2{font-size:26px; margin-bottom:8px;}
+  .final p{margin-bottom:16px; opacity:.95;}
+  .final a{display:inline-block; background:var(--surface); color:var(--vert); text-decoration:none; font-weight:700; padding:12px 24px; border-radius:10px;}
+  footer{text-align:center; color:var(--encre2); font-size:13px; padding:30px 0 40px;}
+  @media (max-width:560px){ .prix{font-size:38px;} .intro .slogan{font-size:19px;} }
+</style>
+</head>
+<body>
+
+<div class="conteneur">
+  <div class="haut">
+    <a class="marque" href="#" aria-label="Mandaz">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Mandaz</b>
+    </a>
+    <div class="langue" role="group" aria-label="Langue / Language">
+      <button id="lg-fr" class="actif" type="button">FR</button>
+      <button id="lg-en" type="button">EN</button>
+    </div>
+  </div>
+
+  <header class="intro">
+    <h1 id="t-titre"></h1>
+    <p class="slogan" id="t-slogan"></p>
+    <p class="texte" id="t-intro"></p>
+  </header>
+
+  <div class="selecteurs">
+    <div class="bascule" id="sel-edition" role="group"></div>
+  </div>
+
+  <div class="forfaits" id="forfaits"></div>
+  <p class="petit-texte" id="t-notes" style="margin-top:14px;"></p>
+
+  <section>
+    <h2 class="titre" id="t-fonctions-titre"></h2>
+    <p class="lead" id="t-fonctions-lead"></p>
+    <div class="fonctions" id="fonctions"></div>
+  </section>
+
+  <section>
+    <h2 class="titre" id="t-faq-titre"></h2>
+    <div class="faq" id="faq" style="margin-top:20px;"></div>
+  </section>
+
+  <div class="final">
+    <h2 id="t-final-titre"></h2>
+    <p id="t-final-texte"></p>
+    <a id="lien-final" href="#"></a>
+  </div>
+
+  <footer id="t-pied"></footer>
+</div>
+
+<script>
+/* ============================================================
+   RÉGLAGES À MODIFIER (prix, liens, courriel)
+   - Remplace les liens vides ("") par tes liens Stripe et ton lien de téléchargement.
+   - Tant qu'un lien est vide, le bouton ouvre un courriel adressé à « courriel ».
+   ============================================================ */
+const REGLAGES = {
+  courriel: "stephane@csfoucault.com",   // remplace par info@mandaz.ca quand ce sera prêt
+  lienEssai: "",                          // lien de téléchargement de l'essai gratuit
+  editions: {
+    metiers:   { mensuel: 12, annuel: 99,  lienMensuel: "", lienAnnuel: "" },
+    comptable: { mensuel: 16, annuel: 173, lienMensuel: "", lienAnnuel: "" }
+  },
+  essaiJours: 30
+};
+
+/* ===== Textes (FR / EN) ===== */
+const TXT = {
+  fr: {
+    titre: "Vos mandats, de A à Z.",
+    slogan: "Chaque mandat compte.",
+    intro: "Le logiciel de gestion de mandats pour travailleurs autonomes et petites entreprises : planifiez vos revenus de la semaine, mettez en priorité les clients qui paient bien et facturez en quelques clics.",
+    editions: { metiers: "Tous les métiers", comptable: "Comptables et fiscalistes" },
+    essai: { nom: "Essai gratuit", sous: "Essayez tout, sans engagement.", prix: "0 $", equiv: "pendant {n} jours", bouton: "Télécharger l'essai", note: "Aucune carte de crédit requise" },
+    mensuel: { nom: "Mensuel", sous: "Flexible, sans engagement. Annulez quand vous voulez.", unite: "/ mois", equiv: "", bouton: "S'abonner au mensuel", note: "" },
+    annuel: { nom: "Annuel", sous: "Le meilleur prix pour les utilisateurs réguliers.", unite: "/ an", equiv: "soit {m} $ par mois — <b>économisez {p} %</b>", bouton: "S'abonner à l'année", note: "", ruban: "Le plus populaire" },
+    notes: "Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses.",
+    fonctionsTitre: "Tout ce qu'il faut pour gérer vos mandats",
+    fonctionsLead: "Un seul outil, du premier appel du client jusqu'au paiement de la facture.",
+    comptableTitre: "Pour les comptables et fiscalistes",
+    fonctions: [
+      ["Planificateur hebdomadaire", "Fixez votre objectif de revenus et voyez d'un coup d'œil si la semaine est pleine."],
+      ["Clients classés par fiabilité", "Une cote de 1 à 5 étoiles selon la rapidité de paiement : priorisez les clients qui paient bien."],
+      ["Chronomètre par mandat", "Facturez à l'heure ou à forfait, avec un taux horaire par entreprise, par client ou par mandat."],
+      ["Factures avec TPS et TVQ", "Acomptes, paiements partiels, ligne supplémentaire et registre de toutes vos factures."],
+      ["Rabais de paiement rapide", "Offrez un rabais si la facture est payée le jour même, avec la mention en rouge sur la facture."],
+      ["Factures en français ou en anglais", "La langue de la facture est choisie client par client, et l'interface est bilingue."],
+      ["Mandats récurrents", "Hebdomadaire, mensuel, trimestriel ou annuel : le mandat se recrée tout seul à la bonne date."],
+      ["Envoi par Outlook (Windows)", "La facture part en PDF joint avec un message prêt à envoyer. Une copie est sauvegardée automatiquement."],
+      ["Anniversaires de vos clients", "Un rappel et un petit mot prêt à envoyer, avec ajout à votre agenda."],
+      ["Vos données chez vous", "Pas de compte à créer et pas de serveur : tout reste sur votre ordinateur, avec une sauvegarde en un clic."]
+    ],
+    fonctionsComptable: [
+      ["Numéros TPS/TVQ et fréquence de déclaration", "Notez pour chaque client son numéro de taxes et sa fréquence : mensuelle, trimestrielle ou annuelle."],
+      ["Déclarations de taxes à produire", "Une carte du tableau de bord liste les déclarations du mois. Le bouton « Fait » les retire ; sinon elles se reportent au mois suivant."]
+    ],
+    faqTitre: "Questions fréquentes",
+    faq: [
+      ["Que se passe-t-il à la fin de mon abonnement ?", "Vos données ne sont jamais supprimées. Le logiciel se verrouille jusqu'au renouvellement, puis tout reprend exactement où vous l'aviez laissé."],
+      ["Où sont mes données ?", "Sur votre ordinateur, dans un dossier de votre choix. Rien n'est envoyé sur un serveur, ce qui simplifie aussi la confidentialité de vos clients."],
+      ["Faut-il une connexion Internet ?", "Non, Mandaz fonctionne hors ligne. Une connexion sert seulement à envoyer vos courriels."],
+      ["Sur quoi fonctionne Mandaz ?", "Sur Windows (application Mandaz.exe) ou dans votre navigateur. L'envoi de factures en pièce jointe par Outlook est offert dans la version Windows."],
+      ["Comment obtenir ma clé de licence ?", "Après votre paiement, vous recevez votre clé par courriel. Vous la collez dans la section « Licence » de l'onglet « Mon entreprise »."],
+      ["Puis-je changer de forfait ?", "Oui. Passez du mensuel à l'annuel (ou l'inverse) à votre prochain renouvellement."]
+    ],
+    finalTitre: "Prêt à essayer Mandaz ?",
+    finalTexte: "{n} jours gratuits, sans carte de crédit. Vos données restent intactes si vous continuez.",
+    finalBouton: "Commencer l'essai gratuit",
+    pied: "© Mandaz · Fait au Québec · Des questions ? Écrivez-nous à {c}",
+    objetCourriel: { essai: "Essai gratuit Mandaz", abo: "Abonnement Mandaz" }
+  },
+  en: {
+    titre: "Your mandates, from A to Z.",
+    slogan: "Every mandate counts.",
+    intro: "Mandate management software for freelancers and small businesses: plan your weekly income, prioritise the clients who pay well, and invoice in a few clicks.",
+    editions: { metiers: "All trades", comptable: "Accountants and tax professionals" },
+    essai: { nom: "Free trial", sous: "Try everything, no commitment.", prix: "$0", equiv: "for {n} days", bouton: "Download the trial", note: "No credit card required" },
+    mensuel: { nom: "Monthly", sous: "Flexible, no commitment. Cancel any time.", unite: "/ month", equiv: "", bouton: "Subscribe monthly", note: "" },
+    annuel: { nom: "Annual", sous: "Best price for regular users.", unite: "/ year", equiv: "that is ${m} a month — <b>save {p}%</b>", bouton: "Subscribe yearly", note: "", ruban: "Most popular" },
+    notes: "Prices in Canadian dollars, GST and QST extra. Updates included.",
+    fonctionsTitre: "Everything you need to manage your mandates",
+    fonctionsLead: "One tool, from the first client call to the paid invoice.",
+    comptableTitre: "For accountants and tax professionals",
+    fonctions: [
+      ["Weekly planner", "Set your income goal and see at a glance whether your week is full."],
+      ["Clients ranked by reliability", "A 1 to 5 star rating based on payment speed: prioritise the clients who pay well."],
+      ["Timer on every mandate", "Bill hourly or flat fee, with an hourly rate per business, per client or per mandate."],
+      ["Invoices with GST and QST", "Deposits, partial payments, an extra line item and a register of all your invoices."],
+      ["Fast-payment discount", "Offer a discount when the invoice is paid the same day, shown in red on the invoice."],
+      ["Invoices in French or English", "The invoice language is set client by client, and the interface is bilingual."],
+      ["Recurring mandates", "Weekly, monthly, quarterly or yearly: the mandate recreates itself on the right date."],
+      ["Send through Outlook (Windows)", "The invoice goes out as a PDF attachment with a ready-to-send message. A copy is saved automatically."],
+      ["Client birthdays", "A reminder and a ready-to-send note, with a calendar entry."],
+      ["Your data stays with you", "No account to create and no server: everything stays on your computer, with one-click backup."]
+    ],
+    fonctionsComptable: [
+      ["GST/QST numbers and filing frequency", "Record each client's tax numbers and filing frequency: monthly, quarterly or annual."],
+      ["Tax returns to file", "A dashboard card lists this month's returns. The “Done” button clears them; otherwise they carry over to next month."]
+    ],
+    faqTitre: "Frequently asked questions",
+    faq: [
+      ["What happens when my subscription ends?", "Your data is never deleted. The software locks until you renew, then everything resumes exactly where you left it."],
+      ["Where is my data?", "On your computer, in a folder of your choice. Nothing is sent to a server, which also keeps your clients' information private."],
+      ["Do I need an Internet connection?", "No, Mandaz works offline. A connection is only needed to send your emails."],
+      ["What does Mandaz run on?", "On Windows (the Mandaz.exe app) or in your browser. Sending invoices as attachments through Outlook is available in the Windows version."],
+      ["How do I get my license key?", "After your payment you receive your key by email. You paste it in the “License” section of the “My business” tab."],
+      ["Can I change plans?", "Yes. Switch from monthly to yearly (or the reverse) at your next renewal."]
+    ],
+    finalTitre: "Ready to try Mandaz?",
+    finalTexte: "{n} free days, no credit card. Your data stays intact if you keep going.",
+    finalBouton: "Start the free trial",
+    pied: "© Mandaz · Made in Quebec · Questions? Write to us at {c}",
+    objetCourriel: { essai: "Mandaz free trial", abo: "Mandaz subscription" }
+  }
+};
+
+let langue = "fr", edition = "metiers";
+const $ = id => document.getElementById(id);
+const sub = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] !== undefined ? o[k] : "");
+function fmtPrix(n, l){ const v = Number.isInteger(n) ? String(n) : n.toFixed(2); return l==="fr" ? v.replace(".", ",") + " $" : "$" + v; }
+function lien(url, type){
+  if(url) return url;
+  const t = TXT[langue].objetCourriel[type];
+  return "mailto:" + REGLAGES.courriel + "?subject=" + encodeURIComponent(t + (type==="abo" ? " — " + TXT[langue].editions[edition] : ""));
+}
+const COCHE = '<span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+function rendre(){
+  const T = TXT[langue], E = REGLAGES.editions[edition];
+  document.documentElement.lang = langue;
+  document.title = "Mandaz — " + (langue==="fr" ? "Forfaits et tarifs" : "Plans and pricing");
+  $("lg-fr").classList.toggle("actif", langue==="fr"); $("lg-en").classList.toggle("actif", langue==="en");
+  $("t-titre").textContent = T.titre; $("t-slogan").textContent = T.slogan; $("t-intro").textContent = T.intro;
+
+  $("sel-edition").innerHTML = ["metiers","comptable"].map(k =>
+    `<button type="button" data-ed="${k}" class="${k===edition?"actif":""}">${T.editions[k]}</button>`).join("");
+
+  const eco = Math.round((1 - E.annuel / (E.mensuel * 12)) * 100);
+  const parMois = E.annuel / 12;
+  $("forfaits").innerHTML = `
+    <div class="forfait">
+      <h3>${T.essai.nom}</h3><p class="sous">${T.essai.sous}</p>
+      <div class="prix">${T.essai.prix}</div>
+      <div class="equiv">${sub(T.essai.equiv,{n:REGLAGES.essaiJours})}</div>
+      <a class="btn contour" href="${lien(REGLAGES.lienEssai,"essai")}">${T.essai.bouton}</a>
+      <p class="petit-texte">${T.essai.note}</p>
+    </div>
+    <div class="forfait">
+      <h3>${T.mensuel.nom}</h3><p class="sous">${T.mensuel.sous}</p>
+      <div class="prix">${fmtPrix(E.mensuel, langue)} <small>${T.mensuel.unite}</small></div>
+      <div class="equiv">${T.mensuel.equiv}</div>
+      <a class="btn contour" href="${lien(E.lienMensuel,"abo")}">${T.mensuel.bouton}</a>
+      <p class="petit-texte">${T.mensuel.note}</p>
+    </div>
+    <div class="forfait vedette">
+      <span class="ruban">${T.annuel.ruban}</span>
+      <h3>${T.annuel.nom}</h3><p class="sous">${T.annuel.sous}</p>
+      <div class="prix">${fmtPrix(E.annuel, langue)} <small>${T.annuel.unite}</small></div>
+      <div class="equiv">${sub(T.annuel.equiv,{m:(langue==="fr" ? parMois.toFixed(2).replace(".",",") : parMois.toFixed(2)), p:eco})}</div>
+      <a class="btn" href="${lien(E.lienAnnuel,"abo")}">${T.annuel.bouton}</a>
+      <p class="petit-texte">${T.annuel.note}</p>
+    </div>`;
+  $("t-notes").textContent = T.notes; $("t-notes").style.textAlign = "center";
+
+  $("t-fonctions-titre").textContent = T.fonctionsTitre; $("t-fonctions-lead").textContent = T.fonctionsLead;
+  let f = T.fonctions.map(([h,p]) => `<div class="fonction">${COCHE}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("");
+  if(edition === "comptable"){
+    f += T.fonctionsComptable.map(([h,p]) => `<div class="fonction comptable">${COCHE}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("");
+  }
+  $("fonctions").innerHTML = f;
+
+  $("t-faq-titre").textContent = T.faqTitre;
+  $("faq").innerHTML = T.faq.map(([q,r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
+
+  $("t-final-titre").textContent = T.finalTitre; $("t-final-texte").textContent = sub(T.finalTexte,{n:REGLAGES.essaiJours});
+  const fin = $("lien-final"); fin.textContent = T.finalBouton; fin.href = lien(REGLAGES.lienEssai,"essai");
+  $("t-pied").textContent = sub(T.pied,{c:REGLAGES.courriel});
+}
+
+$("lg-fr").addEventListener("click", () => { langue = "fr"; rendre(); });
+$("lg-en").addEventListener("click", () => { langue = "en"; rendre(); });
+$("sel-edition").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ edition = b.dataset.ed; rendre(); } });
+rendre();
+</script>
+</body>
+</html>

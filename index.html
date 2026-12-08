@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandaz — Planifiez, chronométrez, facturez et soyez payé</title>
+<meta name="description" content="Mandaz : le logiciel de gestion de mandats pour travailleurs autonomes et petites entreprises. Planifiez votre semaine, chronométrez, facturez avec TPS et TVQ et suivez vos paiements. Essai gratuit de 30 jours.">
+<style>
+  :root { --vert:#1F6B4A; --vert-fonce:#14513A; --vert-clair:#E7F1EC; --texte:#23302A; --gris:#5C6B63; --ligne:#D9E0DB; --fond:#F3F5F4; --rouge:#B3261E; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--texte); background:#fff; font:17px/1.6 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .w { max-width:1040px; margin:0 auto; padding:0 24px; }
+  h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; margin:0 0 .5em; }
+  h1 { font-size:clamp(32px,5vw,50px); color:var(--vert-fonce); }
+  h2 { font-size:clamp(25px,3.4vw,34px); color:var(--vert-fonce); text-align:center; }
+  h3 { font-size:20px; color:var(--vert); }
+  p { margin:0 0 1em; }
+  .marque { display:flex; align-items:center; gap:12px; padding:18px 0; }
+  .marque b { font:700 26px Georgia,serif; color:var(--vert); }
+  .marque small { color:var(--gris); }
+  .hero { background:linear-gradient(180deg,#F1F7F3 0%,#fff 100%); padding-bottom:56px; }
+  .hero .grille { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+  .hero .accroche { font-size:20px; color:#33423A; }
+  .btn { display:inline-block; background:var(--vert); color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:10px; font-size:17px; }
+  .btn:hover { background:var(--vert-fonce); }
+  .btn.sec { background:#fff; color:var(--vert); border:2px solid var(--vert); margin-left:10px; }
+  .btn.sec:hover { background:var(--vert-clair); }
+  .garanties { display:flex; flex-wrap:wrap; gap:8px 22px; margin:18px 0 0; padding:0; list-style:none; color:var(--gris); font-size:15px; }
+  .garanties li::before { content:"✓ "; color:var(--vert); font-weight:700; }
+  .capture img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--ligne); box-shadow:0 12px 34px rgba(20,81,58,.16); }
+  section { padding:60px 0; }
+  section.gris { background:var(--fond); }
+  .intro { max-width:720px; margin:0 auto 34px; text-align:center; color:var(--gris); }
+  .cartes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .carte { background:#fff; border:1px solid var(--ligne); border-radius:14px; padding:22px; }
+  .carte .ico { font-size:28px; margin-bottom:6px; }
+  .carte p { margin:0; color:#41504A; font-size:16px; }
+  .douleurs { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .douleur { border-left:4px solid var(--rouge); padding:4px 0 4px 16px; }
+  .douleur b { display:block; margin-bottom:2px; }
+  .exemples { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .ex { background:#fff; border:1px solid var(--ligne); border-radius:14px; padding:22px 24px; }
+  .ex .tag { display:inline-block; background:var(--vert-clair); color:var(--vert-fonce); font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:3px 10px; border-radius:20px; margin-bottom:10px; }
+  .ex p { margin:0 0 .6em; font-size:16px; }
+  .ex .resultat { background:var(--vert-clair); border-radius:8px; padding:9px 12px; font-weight:600; color:var(--vert-fonce); margin-top:6px; }
+  .ex .resultat.rouge { background:#FDECEC; color:var(--rouge); }
+  .note-ex { text-align:center; color:var(--gris); font-size:14px; margin-top:16px; }
+  .deux { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+  .deux ul { padding-left:20px; margin:0 0 1em; }
+  .deux li { margin-bottom:6px; }
+  .editions { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .edition { background:#fff; border:2px solid var(--ligne); border-radius:14px; padding:24px; }
+  .edition.met { border-color:var(--vert); }
+  .edition .prix { font:700 28px Georgia,serif; color:var(--vert-fonce); margin:6px 0 2px; }
+  .edition .prix small { font:400 15px -apple-system,Arial,sans-serif; color:var(--gris); }
+  .edition ul { padding-left:20px; margin:10px 0 0; font-size:16px; }
+  .cta-final { background:var(--vert); color:#fff; text-align:center; }
+  .cta-final h2 { color:#fff; }
+  .cta-final p { max-width:640px; margin:0 auto 1.4em; color:#DDEEE5; }
+  .cta-final .btn { background:#fff; color:var(--vert-fonce); }
+  .cta-final .btn:hover { background:var(--vert-clair); }
+  footer { padding:26px 0; text-align:center; color:var(--gris); font-size:14px; }
+  @media (max-width:820px) {
+    .hero .grille, .deux, .editions, .exemples, .cartes, .douleurs { grid-template-columns:1fr; }
+    .btn.sec { margin:10px 0 0; }
+    section { padding:44px 0; }
+  }
+
+  [hidden] { display:none !important; }
+  .langues { position:fixed; top:12px; right:14px; z-index:50; display:flex; background:#fff; border:1px solid var(--ligne); border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .langues button { border:0; background:#fff; color:var(--gris); font:600 14px Arial,sans-serif; padding:7px 12px; cursor:pointer; }
+  .langues button.on { background:var(--vert); color:#fff; }
+  .capture.pile { display:flex; flex-direction:column; gap:16px; }
+  .capture.pile img.jauge { width:94%; align-self:flex-start; }
+  .capture.pile img.fact { width:94%; align-self:flex-end; }
+  .pastille { display:inline-block; background:#FFF3D6; color:#8A5A00; border:1px solid #F0D9A0; font-weight:700; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; padding:3px 11px; border-radius:20px; margin-bottom:10px; }
+  .carte .pastille { margin:0 0 8px; display:table; }
+  .gains .douleur { border-left-color:var(--vert); }
+  section.planif { background:#F1F7F3; }
+  section.planif h2 { margin-top:4px; }
+  .capture.grand { max-width:900px; margin:0 auto 26px; }
+  .accroche-fin { text-align:center; font:700 22px/1.35 Georgia,"Times New Roman",serif; color:var(--vert-fonce); margin:30px auto 0; max-width:720px; }
+</style>
+</head>
+<body>
+<div class="langues" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+<div id="fr" lang="fr">
+
+
+<!-- ============ EN-TÊTE / ACCROCHE ============ -->
+<div class="hero">
+  <div class="w">
+    <div class="marque">
+      <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Mandaz</b><br><small>Vos mandats, de A à Z.</small></div>
+    </div>
+    <div class="grille">
+      <div>
+        <h1>Moins de paperasse. Plus de factures payées.</h1>
+        <p class="accroche">Mandaz est le logiciel de gestion de mandats des travailleurs autonomes et des petites entreprises : planifiez votre semaine, mesurez votre temps, facturez avec TPS et TVQ et suivez qui vous doit quoi, le tout au même endroit.</p>
+        <p>
+          <a class="btn" href="mailto:stephane@csfoucault.com?subject=Essai%20gratuit%20Mandaz">Essayer gratuitement 30 jours</a>
+          <a class="btn sec" href="#forfaits">Voir les forfaits</a>
+        </p>
+        <ul class="garanties">
+          <li>Aucune carte de crédit requise</li>
+          <li>Aucune installation compliquée</li>
+          <li>Vos données restent chez vous</li>
+        </ul>
+      </div>
+      <div class="capture pile"><img class="jauge" src="img/vente1-7f272e.jpg" alt="Jauge de la semaine Mandaz : 1&nbsp;480&nbsp;$ planifiés sur un objectif de 2&nbsp;000&nbsp;$"><img class="fact" src="img/vente2-ffc115.jpg" alt="Facture Mandaz avec rabais de paiement le jour même affiché en rouge"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LE PROBLÈME ============ -->
+<section>
+  <div class="w">
+    <h2>Ce que Mandaz change dans votre semaine</h2>
+    <p class="intro">Moins de temps sur l'administration, plus de temps pour ce que vous faites de mieux.</p>
+    <div class="douleurs gains">
+      <div class="douleur"><b>Chaque facture part à temps</b>Le travail terminé, la facture se prépare en quelques clics, avec les taxes déjà calculées.</div>
+      <div class="douleur"><b>Vous savez où mettre votre énergie</b>Vos mandats sont classés par rentabilité, pour commencer par les plus payants.</div>
+      <div class="douleur"><b>Tout est au même endroit</b>Clients, mandats, temps, factures et paiements, sans papier ni tableurs éparpillés.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANIFICATION (point distinctif) ============ -->
+<section class="planif">
+  <div class="w">
+    <div style="text-align:center"><span class="pastille">Ce qui distingue Mandaz</span></div>
+    <h2>Votre semaine, planifiée selon vos revenus</h2>
+    <p class="intro">Fixez votre objectif du lundi. Mandaz classe vos mandats du plus rentable au moins rentable (revenu ÷ heures, ajusté selon la fiabilité de paiement du client) et la jauge se remplit à mesure que vous planifiez. Dès le lundi, vous savez si votre semaine atteindra son objectif.</p>
+    <div class="capture grand"><img src="img/vente3-8eac89.jpg" alt="Planificateur Mandaz : objectif de la semaine, suggestions classées par rentabilité et mandats planifiés"></div>
+    <div class="cartes">
+      <div class="carte"><div class="ico">🎯</div><h3>Un objectif, une jauge</h3><p>Votre objectif du lundi est toujours visible, et la jauge avance à chaque mandat planifié.</p></div>
+      <div class="carte"><div class="ico">📈</div><h3>Les plus rentables d'abord</h3><p>Classés par revenu ÷ heures estimées, ajusté selon la cote payeur de chaque client.</p></div>
+      <div class="carte"><div class="ico">▶️</div><h3>Un clic pour planifier, un clic pour démarrer</h3><p>« Planifier → », puis « Démarrer » : le chrono prend le relais.</p></div>
+    </div>
+    <p class="accroche-fin">Pas seulement un outil de facturation : un outil pour décider quoi accepter.</p>
+  </div>
+</section>
+
+<!-- ============ LES QUALITÉS ============ -->
+<section class="gris">
+  <div class="w">
+    <h2>Tout ce qu'il faut, du premier appel au paiement</h2>
+    <p class="intro">Un seul outil, simple à prendre en main, qui suit chaque mandat du début à la fin.</p>
+    <div class="cartes">
+      <div class="carte"><div class="ico">📅</div><span class="pastille">Ce qui distingue Mandaz</span><h3>Une semaine planifiée selon vos revenus</h3><p>Fixez votre objectif du lundi. Mandaz classe vos mandats selon leur rentabilité réelle (revenu ÷ heures, ajusté par la fiabilité de paiement du client) et une jauge vous montre où vous en êtes.</p></div>
+      <div class="carte"><div class="ico">⏱️</div><h3>Un chrono pour chaque mandat</h3><p>Démarrez, arrêtez : le temps s'accumule d'une séance à l'autre. Pour un dépannage, « Travail rapide » démarre le chrono sans créer de mandat complet.</p></div>
+      <div class="carte"><div class="ico">🧾</div><h3>Des factures en quelques clics</h3><p>Vos numéros de TPS et de TVQ, la numérotation, les taxes calculées, une ligne pour le matériel, un lien de paiement. Impression en PDF, ou envoi par courriel avec la facture en pièce jointe (version Windows avec Outlook).</p></div>
+      <div class="carte"><div class="ico">💰</div><h3>Soyez payé plus vite</h3><p>Offrez un rabais à certains clients s'ils paient la journée même : il apparaît en rouge sur la facture et dans le courriel. Dépôts, paiements partiels et factures en retard de plus de 30 jours sont suivis pour vous.</p></div>
+      <div class="carte"><div class="ico">⭐</div><h3>La cote payeur de chaque client</h3><p>De 1 à 5 étoiles, manuelle ou calculée selon les délais de paiement. Vous savez d'un coup d'œil qui paie bien, et qui mérite un rappel.</p></div>
+      <div class="carte"><div class="ico">🔒</div><h3>Vos données restent chez vous</h3><p>Tout est enregistré sur votre ordinateur, rien n'est envoyé sur Internet. Copie de sécurité en un clic, exportation vers Excel au besoin.</p></div>
+    </div>
+    <p class="note-ex" style="margin-top:22px;">Et aussi : taux horaire par mandat, par client ou pour toute l'entreprise · mandats récurrents · documents liés à chaque mandat · recherche rapide · interface et factures en français ou en anglais.</p>
+  </div>
+</section>
+
+<!-- ============ EXEMPLES ============ -->
+<section>
+  <div class="w">
+    <h2>Mandaz au travail : quelques exemples</h2>
+    <p class="intro">Des situations de tous les jours, avec les montants calculés par Mandaz.</p>
+    <div class="exemples">
+      <div class="ex">
+        <span class="tag">Le dépannage imprévu</span>
+        <p>Un client appelle pour une fuite. Vous choisissez son nom dans « Travail rapide », vous écrivez « Réparation fuite » et vous appuyez sur Démarrer. Le chrono roule pendant que vous travaillez.</p>
+        <p>À la facture : 1 h 45 à 95&nbsp;$/h, plus 48&nbsp;$ de matériel ajouté en ligne supplémentaire.</p>
+        <div class="resultat">Sous-total 214,25&nbsp;$ · taxes comprises : 246,33&nbsp;$</div>
+      </div>
+      <div class="ex">
+        <span class="tag">Le client qui paie rubis sur l'ongle</span>
+        <p>Votre client Marie a un rabais de 2&nbsp;% s'il paie la journée même. Sa facture de 1&nbsp;000&nbsp;$ affiche son total normal… et, en rouge, le rabais offert.</p>
+        <div class="resultat rouge">Total à payer : 1&nbsp;149,75&nbsp;$ · payé le jour même : 1&nbsp;126,76&nbsp;$</div>
+      </div>
+      <div class="ex">
+        <span class="tag">Le gros mandat avec dépôt</span>
+        <p>Une salle de bain à 3&nbsp;400&nbsp;$. Le client verse 1&nbsp;020&nbsp;$ (30&nbsp;%) avant le début des travaux : vous cliquez sur « Dépôt reçu ». À la fin, le dépôt est déduit automatiquement du solde de la facture.</p>
+        <div class="resultat">Aucun calcul à refaire, aucun montant oublié</div>
+      </div>
+      <div class="ex">
+        <span class="tag">Lundi matin, 8 h</span>
+        <p>Objectif de la semaine : 2&nbsp;000&nbsp;$. Mandaz vous suggère les mandats les plus rentables et les plus sûrs. Vous cliquez sur « Planifier » jusqu'à ce que la jauge soit pleine : votre semaine est planifiée en quelques minutes.</p>
+        <div class="resultat">Une semaine choisie, pas subie</div>
+      </div>
+      <div class="ex">
+        <span class="tag">La facture qui traîne</span>
+        <p>Une facture est impayée depuis plus de 30 jours : elle est signalée en rouge dans votre liste de mandats, et Mandaz vous prépare le courriel de suivi pour le client.</p>
+        <div class="resultat">Vos comptes à recevoir, toujours à portée de vue</div>
+      </div>
+      <div class="ex">
+        <span class="tag">Pour les comptables</span>
+        <p>Dans l'édition Comptable, chaque fiche client garde ses numéros de TPS/TVQ et sa fréquence de déclaration. Le tableau de bord liste les déclarations à produire ce mois-ci : vous cliquez sur « Fait » une fois terminée.</p>
+        <div class="resultat">Plus aucune échéance de taxes oubliée</div>
+      </div>
+    </div>
+    <p class="note-ex">Exemples d'utilisation à titre illustratif. Les noms et les montants sont fictifs.</p>
+  </div>
+</section>
+
+<!-- ============ ÉDITIONS ============ -->
+<section class="gris" id="forfaits">
+  <div class="w">
+    <h2>Une édition pour votre métier</h2>
+    <p class="intro">Essayez-la gratuitement pendant 30 jours, avec toutes les fonctions. Ensuite, choisissez le forfait mensuel ou annuel.</p>
+    <div class="editions">
+      <div class="edition met">
+        <h3>Édition Métiers</h3>
+        <p>Pour les plombiers, électriciens, menuisiers, paysagistes, designers, consultants et tous les travailleurs autonomes.</p>
+        <div class="prix">12&nbsp;$ <small>/ mois</small></div>
+        <div>ou <strong>99&nbsp;$ / an</strong> — soit 8,25&nbsp;$ par mois, 31&nbsp;% d'économie</div>
+        <ul><li>Planificateur, chrono et facturation</li><li>Cote payeur, rabais et dépôts</li><li>Français et anglais</li></ul>
+      </div>
+      <div class="edition">
+        <h3>Édition Comptable</h3>
+        <p>Pour les comptables et les fiscalistes : tout ce qu'offre l'édition Métiers, plus le suivi des déclarations de TPS/TVQ de vos clients.</p>
+        <div class="prix">16&nbsp;$ <small>/ mois</small></div>
+        <div>ou <strong>173&nbsp;$ / an</strong> — soit 14,42&nbsp;$ par mois, 10&nbsp;% d'économie</div>
+        <ul><li>Numéros de TPS/TVQ et fréquence par client</li><li>Déclarations à produire ce mois-ci</li><li>Tout le reste de l'édition Métiers</li></ul>
+      </div>
+    </div>
+    <p class="note-ex">Prix en dollars canadiens, TPS et TVQ en sus.</p>
+  </div>
+</section>
+
+<!-- ============ APPEL À L'ACTION ============ -->
+<section class="cta-final">
+  <div class="w">
+    <h2>Prenez le contrôle de vos mandats dès aujourd'hui</h2>
+    <p>Téléchargez Mandaz, essayez-le 30 jours sans carte de crédit et voyez combien de temps vous récupérez. Vos données vous appartiennent, et vous pouvez les exporter en tout temps.</p>
+    <a class="btn" href="mailto:stephane@csfoucault.com?subject=Essai%20gratuit%20Mandaz">Commencer mon essai gratuit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="w">Mandaz — Vos mandats, de A à Z. · Conçu au Québec par un comptable en pratique depuis 2006 · <a href="mailto:stephane@csfoucault.com" style="color:inherit">stephane@csfoucault.com</a></div>
+</footer>
+
+
+</div>
+<div id="en" lang="en" hidden>
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="w">
+    <div class="marque">
+      <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Mandaz</b><br><small>Your mandates, from A to Z.</small></div>
+    </div>
+    <div class="grille">
+      <div>
+        <h1>Less paperwork. More invoices paid.</h1>
+        <p class="accroche">Mandaz is the mandate management software for self-employed professionals and small businesses: plan your week, track your time, invoice with GST and QST, and see who owes you what, all in one place.</p>
+        <p>
+          <a class="btn" href="mailto:stephane@csfoucault.com?subject=Mandaz%20free%20trial">Try it free for 30 days</a>
+          <a class="btn sec" href="#plans">See the plans</a>
+        </p>
+        <ul class="garanties">
+          <li>No credit card required</li>
+          <li>No complicated installation</li>
+          <li>Your data stays with you</li>
+        </ul>
+      </div>
+      <div class="capture pile"><img class="jauge" src="img/vente4-2c3a2f.jpg" alt="Mandaz weekly gauge: $1,480 planned against a $2,000 goal"><img class="fact" src="img/vente5-247c98.jpg" alt="Mandaz invoice showing a same-day payment discount in red"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section>
+  <div class="w">
+    <h2>What Mandaz changes in your week</h2>
+    <p class="intro">Less time on admin, more time on what you do best.</p>
+    <div class="douleurs gains">
+      <div class="douleur"><b>Every invoice goes out on time</b>Once the work is done, the invoice takes a few clicks, with the taxes already calculated.</div>
+      <div class="douleur"><b>You know where to put your energy</b>Your mandates are ranked by profitability, so you start with the best-paying ones.</div>
+      <div class="douleur"><b>Everything in one place</b>Clients, mandates, time, invoices and payments, with no scattered paper or spreadsheets.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANNING (key differentiator) ============ -->
+<section class="planif">
+  <div class="w">
+    <div style="text-align:center"><span class="pastille">What sets Mandaz apart</span></div>
+    <h2>Your week, planned around your revenue</h2>
+    <p class="intro">Set your Monday goal. Mandaz ranks your mandates from most to least profitable (revenue ÷ hours, adjusted for the client's payment reliability) and the gauge fills up as you plan. By Monday morning, you know whether your week will hit its goal.</p>
+    <div class="capture grand"><img src="img/vente6-0f9781.jpg" alt="Mandaz planner: weekly goal, suggestions ranked by profitability and planned mandates"></div>
+    <div class="cartes">
+      <div class="carte"><div class="ico">🎯</div><h3>One goal, one gauge</h3><p>Your Monday goal is always in view, and the gauge moves forward with every mandate you plan.</p></div>
+      <div class="carte"><div class="ico">📈</div><h3>Most profitable first</h3><p>Ranked by revenue ÷ estimated hours, adjusted by each client's payer rating.</p></div>
+      <div class="carte"><div class="ico">▶️</div><h3>One click to plan, one click to start</h3><p>“Plan →”, then “Start”: the timer takes over.</p></div>
+    </div>
+    <p class="accroche-fin">Not just an invoicing tool: a tool for deciding what to accept.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="gris">
+  <div class="w">
+    <h2>Everything you need, from the first call to payment</h2>
+    <p class="intro">One simple tool that follows every mandate from start to finish.</p>
+    <div class="cartes">
+      <div class="carte"><div class="ico">📅</div><span class="pastille">What sets Mandaz apart</span><h3>A week planned around your revenue</h3><p>Set your Monday goal. Mandaz ranks your mandates by real profitability (revenue ÷ hours, adjusted for the client's payment reliability) and a gauge shows where you stand.</p></div>
+      <div class="carte"><div class="ico">⏱️</div><h3>A timer for every mandate</h3><p>Start, stop: time adds up from one session to the next. For a quick call-out, “Quick work” starts the timer without creating a full mandate.</p></div>
+      <div class="carte"><div class="ico">🧾</div><h3>Invoices in a few clicks</h3><p>Your GST and QST numbers, invoice numbering, taxes calculated, a line for materials, a payment link. Print to PDF, or send by email with the invoice attached (Windows version with Outlook).</p></div>
+      <div class="carte"><div class="ico">💰</div><h3>Get paid faster</h3><p>Offer some clients a discount if they pay on the same day: it shows in red on the invoice and in the email. Deposits, partial payments and invoices overdue by more than 30 days are tracked for you.</p></div>
+      <div class="carte"><div class="ico">⭐</div><h3>A payer rating for every client</h3><p>From 1 to 5 stars, set by hand or calculated from payment delays. You see at a glance who pays well and who deserves a reminder.</p></div>
+      <div class="carte"><div class="ico">🔒</div><h3>Your data stays with you</h3><p>Everything is saved on your computer and nothing is sent over the Internet. One-click backup, and export to Excel whenever you need it.</p></div>
+    </div>
+    <p class="note-ex" style="margin-top:22px;">Also: hourly rate per mandate, per client or for the whole business · recurring mandates · documents linked to each mandate · quick search · interface and invoices in English or French.</p>
+  </div>
+</section>
+
+<!-- ============ EXAMPLES ============ -->
+<section>
+  <div class="w">
+    <h2>Mandaz at work: a few examples</h2>
+    <p class="intro">Everyday situations, with the amounts calculated by Mandaz.</p>
+    <div class="exemples">
+      <div class="ex">
+        <span class="tag">The unplanned call-out</span>
+        <p>A client calls about a leak. You pick their name under “Quick work”, type “Leak repair” and press Start. The timer runs while you work.</p>
+        <p>On the invoice: 1 h 45 at $95/h, plus $48 of materials added as an additional line.</p>
+        <div class="resultat">Subtotal $214.25 · with taxes: $246.33</div>
+      </div>
+      <div class="ex">
+        <span class="tag">The client who pays right away</span>
+        <p>Your client Marie has a 2% discount if she pays on the same day. Her $1,000 invoice shows the regular total… and, in red, the discount on offer.</p>
+        <div class="resultat rouge">Total due: $1,149.75 · paid the same day: $1,126.76</div>
+      </div>
+      <div class="ex">
+        <span class="tag">The big job with a deposit</span>
+        <p>A bathroom renovation at $3,400. The client pays $1,020 (30%) before work begins: you click “Deposit received”. When you invoice, the deposit is deducted from the balance automatically.</p>
+        <div class="resultat">Nothing to recalculate, no amount forgotten</div>
+      </div>
+      <div class="ex">
+        <span class="tag">Monday morning, 8 a.m.</span>
+        <p>Weekly goal: $2,000. Mandaz suggests the most profitable and most reliable mandates. You click “Plan →” until the gauge is full: your week is planned in a few minutes.</p>
+        <div class="resultat">A week you choose, not one you endure</div>
+      </div>
+      <div class="ex">
+        <span class="tag">The invoice that drags on</span>
+        <p>An invoice has been unpaid for more than 30 days: it is flagged in red in your mandate list, and Mandaz prepares the follow-up email for your client.</p>
+        <div class="resultat">Your receivables, always in sight</div>
+      </div>
+      <div class="ex">
+        <span class="tag">For accountants</span>
+        <p>In the Accountant edition, each client file keeps their GST/QST numbers and filing frequency. The dashboard lists the tax filings due this month: you click “Done” once each one is filed.</p>
+        <div class="resultat">No tax deadline ever missed</div>
+      </div>
+    </div>
+    <p class="note-ex">Examples of use, for illustration only. Names and amounts are fictitious.</p>
+  </div>
+</section>
+
+<!-- ============ EDITIONS ============ -->
+<section class="gris" id="plans">
+  <div class="w">
+    <h2>An edition for your trade</h2>
+    <p class="intro">Try it free for 30 days with every feature. Then choose the monthly or annual plan.</p>
+    <div class="editions">
+      <div class="edition met">
+        <h3>Trades edition</h3>
+        <p>For plumbers, electricians, carpenters, landscapers, designers, consultants and every other self-employed professional.</p>
+        <div class="prix">$12 <small>/ month</small></div>
+        <div>or <strong>$99 / year</strong>: $8.25 a month, 31% savings</div>
+        <ul><li>Planner, timer and invoicing</li><li>Payer rating, discounts and deposits</li><li>English and French</li></ul>
+      </div>
+      <div class="edition">
+        <h3>Accountant edition</h3>
+        <p>For accountants and tax professionals: everything in the Trades edition, plus tracking of your clients' GST/QST filings.</p>
+        <div class="prix">$16 <small>/ month</small></div>
+        <div>or <strong>$173 / year</strong>: $14.42 a month, 10% savings</div>
+        <ul><li>GST/QST numbers and filing frequency per client</li><li>Tax filings due this month</li><li>Everything in the Trades edition</li></ul>
+      </div>
+    </div>
+    <p class="note-ex">Prices in Canadian dollars, plus GST and QST.</p>
+  </div>
+</section>
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="cta-final">
+  <div class="w">
+    <h2>Take control of your mandates today</h2>
+    <p>Download Mandaz, try it for 30 days with no credit card and see how much time you win back. Your data belongs to you, and you can export it at any time.</p>
+    <a class="btn" href="mailto:stephane@csfoucault.com?subject=Mandaz%20free%20trial">Start my free trial</a>
+  </div>
+</section>
+
+<footer>
+  <div class="w">Mandaz — Your mandates, from A to Z. · Designed in Québec by an accountant in practice since 2006 · <a href="mailto:stephane@csfoucault.com" style="color:inherit">stephane@csfoucault.com</a></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var T={fr:"Mandaz — Planifiez, chronométrez, facturez et soyez payé", en:"Mandaz — Plan, track, invoice and get paid"};
+  var D={fr:"Mandaz : le logiciel de gestion de mandats pour travailleurs autonomes et petites entreprises. Planifiez votre semaine, chronométrez, facturez avec TPS et TVQ et suivez vos paiements. Essai gratuit de 30 jours.",
+         en:"Mandaz: mandate management software for self-employed professionals and small businesses. Plan your week, track your time, invoice with GST and QST and follow your payments. 30-day free trial."};
+  function set(l){
+    document.getElementById('fr').hidden = (l!=='fr');
+    document.getElementById('en').hidden = (l!=='en');
+    document.documentElement.lang = l; document.title = T[l];
+    var m=document.querySelector('meta[name=description]'); if(m) m.setAttribute('content',D[l]);
+    document.querySelectorAll('.langues button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l')===l); });
+  }
+  var q=''; try{ q=new URLSearchParams(location.search).get('lang')||''; }catch(e){}
+  var l = (q==='en'||q==='fr') ? q : (((navigator.language||'fr').toLowerCase().indexOf('en')===0) ? 'en' : 'fr');
+  document.querySelectorAll('.langues button').forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-l')); window.scrollTo(0,0); }); });
+  set(l);
+})();
+</script>
+</body>
+</html>
