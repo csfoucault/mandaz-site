@@ -146,10 +146,10 @@
    ============================================================ */
 const REGLAGES = {
   courriel: "stephane@csfoucault.com",   // remplace par info@mandaz.ca quand ce sera prêt
-  lienEssai: "",                          // lien de téléchargement de l'essai gratuit
+  lienEssai: "",                          // (facultatif) lien d'essai commun aux deux éditions; sinon utiliser lienEssai dans chaque édition
   editions: {
-    metiers:   { mensuel: 12, annuel: 99,  lienMensuel: "https://buy.stripe.com/fZu14n6GS7R1b7G9jNe3e0f", lienAnnuel: "https://buy.stripe.com/aFabJ1aX86MXb7G0Nhe3e0g" },
-    comptable: { mensuel: 16, annuel: 173, lienMensuel: "https://buy.stripe.com/9B600j1myfjtdfOdA3e3e0h", lienAnnuel: "https://buy.stripe.com/aFaaEXghs4EPdfOanRe3e0i" }
+    metiers:   { lienEssai: "https://github.com/csfoucault/mandaz-site/releases/download/v5.8/Mandaz-Metiers-Windows-5.8.zip", mensuel: 12, annuel: 99,  lienMensuel: "https://buy.stripe.com/fZu14n6GS7R1b7G9jNe3e0f", lienAnnuel: "https://buy.stripe.com/aFabJ1aX86MXb7G0Nhe3e0g" },
+    comptable: { lienEssai: "https://github.com/csfoucault/mandaz-site/releases/download/v5.8/Mandaz-Comptable-Windows-5.8.zip", mensuel: 16, annuel: 173, lienMensuel: "https://buy.stripe.com/9B600j1myfjtdfOdA3e3e0h", lienAnnuel: "https://buy.stripe.com/aFaaEXghs4EPdfOanRe3e0i" }
   },
   essaiJours: 30
 };
@@ -245,6 +245,7 @@ const TXT = {
 };
 
 let langue = "fr", edition = "metiers";
+try{ const q = new URLSearchParams(location.search); if(q.get("lang")==="en") langue = "en"; if(q.get("ed")==="comptable") edition = "comptable"; }catch(e){}
 const $ = id => document.getElementById(id);
 const sub = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] !== undefined ? o[k] : "");
 function fmtPrix(n, l){ const v = Number.isInteger(n) ? String(n) : n.toFixed(2); return l==="fr" ? v.replace(".", ",") + " $" : "$" + v; }
@@ -272,7 +273,7 @@ function rendre(){
       <h3>${T.essai.nom}</h3><p class="sous">${T.essai.sous}</p>
       <div class="prix">${T.essai.prix}</div>
       <div class="equiv">${sub(T.essai.equiv,{n:REGLAGES.essaiJours})}</div>
-      <a class="btn contour" href="${lien(REGLAGES.lienEssai,"essai")}">${T.essai.bouton}</a>
+      <a class="btn contour" href="${lien(E.lienEssai||REGLAGES.lienEssai,"essai")}">${T.essai.bouton}</a>
       <p class="petit-texte">${T.essai.note}</p>
     </div>
     <div class="forfait">
@@ -303,7 +304,7 @@ function rendre(){
   $("faq").innerHTML = T.faq.map(([q,r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
 
   $("t-final-titre").textContent = T.finalTitre; $("t-final-texte").textContent = sub(T.finalTexte,{n:REGLAGES.essaiJours});
-  const fin = $("lien-final"); fin.textContent = T.finalBouton; fin.href = lien(REGLAGES.lienEssai,"essai");
+  const fin = $("lien-final"); fin.textContent = T.finalBouton; fin.href = lien(E.lienEssai||REGLAGES.lienEssai,"essai");
   $("t-pied").textContent = sub(T.pied,{c:REGLAGES.courriel});
 }
 
