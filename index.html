@@ -53,6 +53,10 @@
   .editions { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
   .edition { background:#fff; border:2px solid var(--ligne); border-radius:14px; padding:24px; }
   .edition.met { border-color:var(--vert); }
+  a.edition { display:block; color:inherit; text-decoration:none; transition:box-shadow .15s, transform .15s, border-color .15s; }
+  a.edition:hover, a.edition:focus-visible { box-shadow:0 6px 18px rgba(0,0,0,.10); transform:translateY(-2px); border-color:var(--vert); }
+  .edition .voir { display:inline-block; margin-top:14px; font-weight:700; color:var(--vert-fonce); }
+  a.edition:hover .voir { text-decoration:underline; }
   .edition .prix { font:700 28px Georgia,serif; color:var(--vert-fonce); margin:6px 0 2px; }
   .edition .prix small { font:400 15px -apple-system,Arial,sans-serif; color:var(--gris); }
   .edition ul { padding-left:20px; margin:10px 0 0; font-size:16px; }
@@ -209,20 +213,22 @@
     <h2>Une édition pour votre métier</h2>
     <p class="intro">Essayez-la gratuitement pendant 30 jours, avec toutes les fonctions. Ensuite, choisissez le forfait mensuel ou annuel.</p>
     <div class="editions">
-      <div class="edition met">
+      <a class="edition met" href="forfaits.html?ed=metiers">
         <h3>Édition Métiers</h3>
         <p>Pour les plombiers, électriciens, menuisiers, paysagistes, designers, consultants et tous les travailleurs autonomes.</p>
         <div class="prix">12&nbsp;$ <small>/ mois</small></div>
         <div>ou <strong>99&nbsp;$ / an</strong> — soit 8,25&nbsp;$ par mois, 31&nbsp;% d'économie</div>
         <ul><li>Planificateur, chrono et facturation</li><li>Cote payeur, rabais et dépôts</li><li>Français et anglais</li></ul>
-      </div>
-      <div class="edition">
+        <span class="voir">Voir les forfaits et essayer gratuitement →</span>
+      </a>
+      <a class="edition" href="forfaits.html?ed=comptable">
         <h3>Édition Comptable</h3>
         <p>Pour les comptables et les fiscalistes : tout ce qu'offre l'édition Métiers, plus le suivi des déclarations de TPS/TVQ de vos clients.</p>
         <div class="prix">16&nbsp;$ <small>/ mois</small></div>
         <div>ou <strong>173&nbsp;$ / an</strong> — soit 14,42&nbsp;$ par mois, 10&nbsp;% d'économie</div>
         <ul><li>Numéros de TPS/TVQ et fréquence par client</li><li>Déclarations à produire ce mois-ci</li><li>Tout le reste de l'édition Métiers</li></ul>
-      </div>
+        <span class="voir">Voir les forfaits et essayer gratuitement →</span>
+      </a>
     </div>
     <p class="note-ex">Prix en dollars canadiens, TPS et TVQ en sus.</p>
   </div>
@@ -364,20 +370,22 @@
     <h2>An edition for your trade</h2>
     <p class="intro">Try it free for 30 days with every feature. Then choose the monthly or annual plan.</p>
     <div class="editions">
-      <div class="edition met">
+      <a class="edition met" href="forfaits.html?lang=en&amp;ed=metiers">
         <h3>Trades edition</h3>
         <p>For plumbers, electricians, carpenters, landscapers, designers, consultants and every other self-employed professional.</p>
         <div class="prix">$12 <small>/ month</small></div>
         <div>or <strong>$99 / year</strong>: $8.25 a month, 31% savings</div>
         <ul><li>Planner, timer and invoicing</li><li>Payer rating, discounts and deposits</li><li>English and French</li></ul>
-      </div>
-      <div class="edition">
+        <span class="voir">See plans and try it free →</span>
+      </a>
+      <a class="edition" href="forfaits.html?lang=en&amp;ed=comptable">
         <h3>Accountant edition</h3>
         <p>For accountants and tax professionals: everything in the Trades edition, plus tracking of your clients' GST/QST filings.</p>
         <div class="prix">$16 <small>/ month</small></div>
         <div>or <strong>$173 / year</strong>: $14.42 a month, 10% savings</div>
         <ul><li>GST/QST numbers and filing frequency per client</li><li>Tax filings due this month</li><li>Everything in the Trades edition</li></ul>
-      </div>
+        <span class="voir">See plans and try it free →</span>
+      </a>
     </div>
     <p class="note-ex">Prices in Canadian dollars, plus GST and QST.</p>
   </div>
