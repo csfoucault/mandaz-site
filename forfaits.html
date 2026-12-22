@@ -122,6 +122,7 @@
 
   <div class="forfaits" id="forfaits"></div>
   <p class="petit-texte" id="t-notes" style="margin-top:14px;"></p>
+  <p class="petit-texte" style="margin-top:4px;"><a id="t-cond" href="conditions.html"></a></p>
 
   <section>
     <h2 class="titre" id="t-fonctions-titre"></h2>
@@ -140,7 +141,7 @@
     <a id="lien-final" href="#"></a>
   </div>
 
-  <footer><a class="pied-logo" id="pied-accueil" href="index.html"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-0px"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="t-pied-nom">Mandaz</span></a><div id="t-pied" style="margin-top:6px"></div></footer>
+  <footer><a class="pied-logo" id="pied-accueil" href="index.html"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-0px"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="t-pied-nom">Mandaz</span></a><div id="t-pied" style="margin-top:6px"></div><a id="t-cond2" href="conditions.html" style="color:inherit"></a></footer>
 </div>
 
 <script>
@@ -169,7 +170,7 @@ const TXT = {
     essai: { nom: "Essai gratuit", sous: "Essayez tout, sans engagement.", prix: "0 $", equiv: "pendant {n} jours", bouton: "Télécharger l'essai", note: "Aucune carte de crédit requise" },
     mensuel: { nom: "Mensuel", sous: "Flexible, sans engagement. Annulez quand vous voulez.", unite: "/ mois", equiv: "", bouton: "S'abonner au mensuel", note: "" },
     annuel: { nom: "Annuel", sous: "Le meilleur prix pour les utilisateurs réguliers.", unite: "/ an", equiv: "soit {m} $ par mois — <b>économisez {p} %</b>", bouton: "S'abonner à l'année", note: "", ruban: "Le plus populaire" },
-    notes: "Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses.",
+    notes: "Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses. Renouvellement automatique, annulable en tout temps.", conditions: "Conditions, annulation et confidentialité",
     fonctionsTitre: "Tout ce qu'il faut pour gérer vos mandats",
     fonctionsLead: "Un seul outil, du premier appel du client jusqu'au paiement de la facture.",
     comptableTitre: "Pour les comptables et fiscalistes",
@@ -193,8 +194,8 @@ const TXT = {
     faq: [
       ["Comment installer Mandaz sur Windows ?", "Ouvrez le fichier d'installation téléchargé et suivez les étapes : choisissez la langue et le dossier, puis cliquez sur Installer. Un raccourci est ajouté sur le Bureau et dans le menu Démarrer. Mandaz n'est pas encore signé numériquement, alors un avertissement peut s'afficher. Dans le navigateur, choisissez « Conserver ». Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Votre essai de 30 jours démarre à la première ouverture. Mandaz demande Windows 10 ou 11, en version 64 bits."],
       ["Que se passe-t-il à la fin de mon abonnement ?", "Vos données ne sont jamais supprimées. Le logiciel se verrouille jusqu'au renouvellement, puis tout reprend exactement où vous l'aviez laissé."],
-      ["Où sont mes données ?", "Sur votre ordinateur, dans un dossier de votre choix. Rien n'est envoyé sur un serveur, ce qui simplifie aussi la confidentialité de vos clients."],
-      ["Faut-il une connexion Internet ?", "Non, Mandaz fonctionne hors ligne. Une connexion sert seulement à envoyer vos courriels."],
+      ["Où sont mes données ?", "Sur votre ordinateur, dans votre dossier Documents. Vos données ne sont envoyées sur aucun serveur, ce qui simplifie aussi la confidentialité de vos clients."],
+      ["Faut-il une connexion Internet ?", "Non, Mandaz fonctionne hors ligne. Une connexion sert seulement à envoyer vos courriels et à vérifier les mises à jour."],
       ["Sur quoi fonctionne Mandaz ?", "Sur Windows (application Mandaz.exe) ou dans votre navigateur. L'envoi de factures en pièce jointe par Outlook est offert dans la version Windows."],
       ["Pourquoi le paiement apparaît-il au nom de CS Foucault ?", "Mandaz est un produit de CS Foucault, l'entreprise de comptabilité de Stéphane Foucault, à Saint-Sixte (Québec). C'est le nom qui apparaît sur la page de paiement et sur votre reçu."],
       ["Comment obtenir ma clé de licence ?", "Après votre paiement, vous recevez votre clé par courriel. Vous la collez dans la section « Licence » de l'onglet « Mon entreprise »."],
@@ -214,7 +215,7 @@ const TXT = {
     essai: { nom: "Free trial", sous: "Try everything, no commitment.", prix: "$0", equiv: "for {n} days", bouton: "Download the trial", note: "No credit card required" },
     mensuel: { nom: "Monthly", sous: "Flexible, no commitment. Cancel any time.", unite: "/ month", equiv: "", bouton: "Subscribe monthly", note: "" },
     annuel: { nom: "Annual", sous: "Best price for regular users.", unite: "/ year", equiv: "that is ${m} a month — <b>save {p}%</b>", bouton: "Subscribe yearly", note: "", ruban: "Most popular" },
-    notes: "Prices in Canadian dollars, GST and QST extra. Updates included.",
+    notes: "Prices in Canadian dollars, GST and QST extra. Updates included. Renews automatically, cancel anytime.", conditions: "Terms, cancellation and privacy (French)",
     fonctionsTitre: "Everything you need to manage your mandates",
     fonctionsLead: "One tool, from the first client call to the paid invoice.",
     comptableTitre: "For accountants and tax professionals",
@@ -238,8 +239,8 @@ const TXT = {
     faq: [
       ["How do I install Mandaz on Windows?", "Open the setup file you downloaded and follow the steps: choose the language and the folder, then click Install. A shortcut is added to your desktop and Start menu. Mandaz is not digitally signed yet, so you may see a warning. In your browser, choose “Keep”. If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”. Your 30-day trial starts the first time you open it. Mandaz requires 64-bit Windows 10 or 11."],
       ["What happens when my subscription ends?", "Your data is never deleted. The software locks until you renew, then everything resumes exactly where you left it."],
-      ["Where is my data?", "On your computer, in a folder of your choice. Nothing is sent to a server, which also keeps your clients' information private."],
-      ["Do I need an Internet connection?", "No, Mandaz works offline. A connection is only needed to send your emails."],
+      ["Where is my data?", "On your computer, in your Documents folder. Your data is not sent to any server, which also keeps your clients' information private."],
+      ["Do I need an Internet connection?", "No, Mandaz works offline. A connection is only needed to send your emails and check for updates."],
       ["What does Mandaz run on?", "On Windows (the Mandaz.exe app) or in your browser. Sending invoices as attachments through Outlook is available in the Windows version."],
       ["Why does the payment show CS Foucault?", "Mandaz is a product of CS Foucault, the accounting business of Stéphane Foucault in Saint-Sixte, Quebec. That is the name shown on the payment page and on your receipt."],
       ["How do I get my license key?", "After your payment you receive your key by email. You paste it in the “License” section of the “My business” tab."],
@@ -300,7 +301,7 @@ function rendre(){
       <a class="btn" href="${lien(E.lienAnnuel,"abo")}">${T.annuel.bouton}</a>
       <p class="petit-texte">${T.annuel.note}</p>
     </div>`;
-  $("t-notes").textContent = T.notes; $("t-notes").style.textAlign = "center";
+  $("t-notes").textContent = T.notes; $("t-cond").textContent = $("t-cond2").textContent = T.conditions; $("t-notes").style.textAlign = "center";
 
   $("t-fonctions-titre").textContent = T.fonctionsTitre; $("t-fonctions-lead").textContent = T.fonctionsLead;
   let f = T.fonctions.map(([h,p]) => `<div class="fonction">${COCHE}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("");
