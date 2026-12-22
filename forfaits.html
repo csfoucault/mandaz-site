@@ -122,7 +122,7 @@
 
   <div class="forfaits" id="forfaits"></div>
   <p class="petit-texte" id="t-notes" style="margin-top:14px;"></p>
-  <p class="petit-texte" style="margin-top:4px;"><a id="t-cond" href="conditions.html"></a></p>
+  <p class="petit-texte" style="margin-top:4px;"><a id="t-gerer" href="https://billing.stripe.com/p/login/8x2cN5aX86MX1x6fIbe3e00"></a> · <a id="t-cond" href="conditions.html"></a></p>
 
   <section>
     <h2 class="titre" id="t-fonctions-titre"></h2>
@@ -169,8 +169,8 @@ const TXT = {
     editions: { metiers: "Tous les métiers", comptable: "Comptables et fiscalistes" },
     essai: { nom: "Essai gratuit", sous: "Essayez tout, sans engagement.", prix: "0 $", equiv: "pendant {n} jours", bouton: "Télécharger l'essai", note: "Aucune carte de crédit requise" },
     mensuel: { nom: "Mensuel", sous: "Flexible, sans engagement. Annulez quand vous voulez.", unite: "/ mois", equiv: "", bouton: "S'abonner au mensuel", note: "" },
-    annuel: { nom: "Annuel", sous: "Le meilleur prix pour les utilisateurs réguliers.", unite: "/ an", equiv: "soit {m} $ par mois — <b>économisez {p} %</b>", bouton: "S'abonner à l'année", note: "", ruban: "Le plus populaire" },
-    notes: "Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses. Renouvellement automatique, annulable en tout temps.", conditions: "Conditions, annulation et confidentialité",
+    annuel: { nom: "Annuel", sous: "Pour les utilisateurs réguliers.", unite: "/ an", equiv: "soit {m} $ par mois — <b>économisez {p} %</b>", bouton: "S'abonner à l'année", note: "", ruban: "Le meilleur prix" },
+    notes: "Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses. Renouvellement automatique, annulable en tout temps.", conditions: "Conditions et confidentialité", gerer: "Gérer ou annuler mon abonnement",
     fonctionsTitre: "Tout ce qu'il faut pour gérer vos mandats",
     fonctionsLead: "Un seul outil, du premier appel du client jusqu'au paiement de la facture.",
     comptableTitre: "Pour les comptables et fiscalistes",
@@ -214,8 +214,8 @@ const TXT = {
     editions: { metiers: "All trades", comptable: "Accountants and tax professionals" },
     essai: { nom: "Free trial", sous: "Try everything, no commitment.", prix: "$0", equiv: "for {n} days", bouton: "Download the trial", note: "No credit card required" },
     mensuel: { nom: "Monthly", sous: "Flexible, no commitment. Cancel any time.", unite: "/ month", equiv: "", bouton: "Subscribe monthly", note: "" },
-    annuel: { nom: "Annual", sous: "Best price for regular users.", unite: "/ year", equiv: "that is ${m} a month — <b>save {p}%</b>", bouton: "Subscribe yearly", note: "", ruban: "Most popular" },
-    notes: "Prices in Canadian dollars, GST and QST extra. Updates included. Renews automatically, cancel anytime.", conditions: "Terms, cancellation and privacy (French)",
+    annuel: { nom: "Annual", sous: "For regular users.", unite: "/ year", equiv: "that is ${m} a month — <b>save {p}%</b>", bouton: "Subscribe yearly", note: "", ruban: "Best price" },
+    notes: "Prices in Canadian dollars, GST and QST extra. Updates included. Renews automatically, cancel anytime.", conditions: "Terms and privacy (French)", gerer: "Manage or cancel my subscription",
     fonctionsTitre: "Everything you need to manage your mandates",
     fonctionsLead: "One tool, from the first client call to the paid invoice.",
     comptableTitre: "For accountants and tax professionals",
@@ -301,7 +301,7 @@ function rendre(){
       <a class="btn" href="${lien(E.lienAnnuel,"abo")}">${T.annuel.bouton}</a>
       <p class="petit-texte">${T.annuel.note}</p>
     </div>`;
-  $("t-notes").textContent = T.notes; $("t-cond").textContent = $("t-cond2").textContent = T.conditions; $("t-notes").style.textAlign = "center";
+  $("t-notes").textContent = T.notes; $("t-gerer").textContent = T.gerer; $("t-cond").textContent = $("t-cond2").textContent = T.conditions; $("t-notes").style.textAlign = "center";
 
   $("t-fonctions-titre").textContent = T.fonctionsTitre; $("t-fonctions-lead").textContent = T.fonctionsLead;
   let f = T.fonctions.map(([h,p]) => `<div class="fonction">${COCHE}<div><h4>${h}</h4><p>${p}</p></div></div>`).join("");
