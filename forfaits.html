@@ -264,6 +264,8 @@ function lien(url, type){
   const t = TXT[langue].objetCourriel[type];
   return "mailto:" + REGLAGES.courriel + "?subject=" + encodeURIComponent(t + (type==="abo" ? " — " + TXT[langue].editions[edition] : ""));
 }
+// Le bouton d'essai mène au formulaire facultatif (essai.html), où se trouvent les liens de téléchargement.
+function lienEssai(){ return "essai.html?ed=" + edition + (langue==="en" ? "&lang=en" : ""); }
 const COCHE = '<span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 
 function rendre(){
@@ -283,7 +285,7 @@ function rendre(){
       <h3>${T.essai.nom}</h3><p class="sous">${T.essai.sous}</p>
       <div class="prix">${T.essai.prix}</div>
       <div class="equiv">${sub(T.essai.equiv,{n:REGLAGES.essaiJours})}</div>
-      <a class="btn contour" href="${lien(E.lienEssai||REGLAGES.lienEssai,"essai")}">${T.essai.bouton}</a>
+      <a class="btn contour" href="${lienEssai()}">${T.essai.bouton}</a>
       <p class="petit-texte">${T.essai.note}</p>
     </div>
     <div class="forfait">
@@ -314,7 +316,7 @@ function rendre(){
   $("faq").innerHTML = T.faq.map(([q,r]) => `<details><summary>${q}</summary><p>${r}</p></details>`).join("");
 
   $("t-final-titre").textContent = T.finalTitre; $("t-final-texte").textContent = sub(T.finalTexte,{n:REGLAGES.essaiJours});
-  const fin = $("lien-final"); fin.textContent = T.finalBouton; fin.href = lien(E.lienEssai||REGLAGES.lienEssai,"essai");
+  const fin = $("lien-final"); fin.textContent = T.finalBouton; fin.href = lienEssai();
   const suf = langue==="en" ? "?lang=en" : "";
   $("t-retour").textContent = langue==="en" ? "← Back to home" : "← Retour à l'accueil";
   ["t-retour","lien-accueil","pied-accueil"].forEach(i => $(i).setAttribute("href","index.html"+suf));
