@@ -66,7 +66,7 @@
   <svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div><h1>Mandaz</h1><p>Vos mandats, de A à Z. — Guide de démarrage rapide</p></div>
 </header>
-<p class="version">Version 5.11 · Éditions Métiers et Comptable · Les captures d'écran proviennent de l'édition Métiers.</p>
+<p class="version">Version 5.12 · Éditions Métiers et Comptable · Les captures d'écran proviennent de l'édition Métiers.</p>
 
 <p>Mandaz sert à planifier vos mandats de la semaine, mesurer votre temps, facturer avec TPS et TVQ et suivre les paiements. Vos données restent sur votre ordinateur : rien n'est envoyé sur Internet.</p>
 
@@ -113,7 +113,7 @@
   <tr><td>Tableau de bord</td><td>Revenus payés du mois et de l'année, comptes à recevoir, mandats actifs, jauge de la semaine, factures en attente et meilleurs clients.</td></tr>
   <tr><td>Planificateur</td><td>Objectif de la semaine, suggestions de mandats, chrono et « Travail rapide » pour un dépannage sans créer de mandat complet.</td></tr>
   <tr><td>Mandats</td><td>Liste de tous les mandats, avec filtres par statut et par client. Chaque ligne a ses boutons : Facturer, Paiement reçu, Modifier, Supprimer.</td></tr>
-  <tr><td>Factures</td><td>Registre de toutes les factures émises, avec les taxes perçues et l'état des paiements. Exportable en CSV.</td></tr>
+  <tr><td>Factures</td><td>Registre de toutes les factures émises, avec les taxes perçues et l'état des paiements. Le bouton Modifier corrige une facture déjà produite. Exportable en CSV.</td></tr>
   <tr><td>Clients</td><td>Fiches clients, cote payeur de 1 à 5 étoiles (manuelle ou calculée selon les délais de paiement).</td></tr>
   <tr><td>Mon entreprise</td><td>Profil de l'entreprise, taxes, numérotation des factures et licence.</td></tr>
   <tr><td>Sauvegarde</td><td>Copie de sécurité (JSON), importation d'une copie et exportation des mandats vers Excel (CSV).</td></tr>
@@ -130,6 +130,7 @@
   <li><strong>Rabais si payé la journée même :</strong> si le client a un pourcentage de rabais dans sa fiche, la facture indique en rouge le montant du rabais et le total à payer ce jour-là. Le rabais est calculé avant taxes.</li>
   <li><strong>Lien de paiement :</strong> un lien (Stripe, PayPal, etc.) peut être inscrit sur la facture.</li>
   <li><strong>Envoi :</strong> le bouton <strong>✉ Envoyer par courriel</strong> prépare le message au client. Dans la version Windows, Outlook s'ouvre avec la facture en pièce jointe PDF, et une copie est gardée dans le dossier <code>Documents\Mandaz-Metiers\Factures</code> (<code>Documents\Mandaz\Factures</code> pour l'édition Comptable). Dans la version navigateur, vous pouvez utiliser <strong>Imprimer / Enregistrer en PDF</strong>.</li>
+  <li><strong>Modifier une facture :</strong> dans l'onglet <strong>Factures</strong>, cliquez sur <strong>Modifier</strong>. Le numéro reste le même, un nouveau PDF est enregistré et les versions précédentes restent accessibles dans le registre. Si le client a déjà reçu la facture, gardez la case qui indique qu'il s'agit d'une version modifiée et envoyez-lui la nouvelle version.</li>
   <li><strong>Dépôt ou paiement partiel :</strong> avec <strong>Dépôt reçu</strong> ou <strong>Paiement reçu</strong>, le montant est déduit du solde. Un mandat facturé depuis plus de 30 jours sans paiement est signalé en rouge.</li>
 </ul>
 
