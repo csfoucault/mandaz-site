@@ -102,7 +102,7 @@ def typo(s):
 for a in A:
     u=U+a['f']; img=U+'img/vente3-8eac89.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":a['t'],"description":a['d'],"inLanguage":"fr-CA","datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":u,"image":img,
-        "author":{"@type":"Organization","name":"Mandaz","url":U},"publisher":{"@type":"Organization","name":"CS Foucault","url":U}}
+        "author":{"@type":"Person","name":"Stéphane Foucault","jobTitle":"Comptable"},"publisher":{"@type":"Organization","name":"CS Foucault","url":U}}
     autres=''.join(f'<li><a href="{x["f"]}">{typo(x["t"])}</a></li>' for x in A if x is not a)
     h=f'''<!DOCTYPE html>
 <html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -116,7 +116,7 @@ for a in A:
 {CSS}</head><body><main>
 <div class="haut"><a class="m" href="index.html">{logo}Mandaz</a><a href="forfaits.html">Forfaits</a></div>
 <article><h1>{typo(a['t'])}</h1>
-<p class="petit">Publié par Mandaz, un logiciel conçu au Québec par un comptable · 28 décembre 2026</p>
+<p class="petit">Par Stéphane Foucault, comptable en pratique depuis 2006 et concepteur de Mandaz · 28 décembre 2026</p>
 {typo(a['b'])}</article>
 <section class="essai"><h2>Essayez Mandaz gratuitement</h2><p>30 jours, sans carte de crédit. Vos données restent sur votre ordinateur.</p><a class="btn" href="essai.html">Commencer l'essai gratuit</a></section>
 <section><h2>À lire aussi</h2><ul>{autres}</ul></section>
