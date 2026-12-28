@@ -22,6 +22,8 @@
   .marque small { color:var(--gris); }
   .hero { background:linear-gradient(180deg,#F1F7F3 0%,#fff 100%); padding-bottom:56px; }
   .hero .grille { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; }
+  .hero .securite { display:flex; gap:12px; align-items:flex-start; background:#E4F0EA; border-left:4px solid #1F6B4A; border-radius:10px; padding:14px 16px; margin:18px 0 22px; color:#22302C; }
+  .hero .securite svg { flex:none; margin-top:2px; }
   .hero .accroche { font-size:20px; color:#33423A; }
   .btn { display:inline-block; background:var(--vert); color:#fff; text-decoration:none; font-weight:700; padding:14px 26px; border-radius:10px; font-size:17px; }
   .btn:hover { background:var(--vert-fonce); }
@@ -104,6 +106,7 @@
       <div>
         <h1>Moins de paperasse. Plus de factures payées.</h1>
         <p class="accroche">Mandaz est le logiciel de gestion de mandats des travailleurs autonomes et des petites entreprises : planifiez votre semaine, mesurez votre temps, facturez avec TPS et TVQ et suivez qui vous doit quoi, le tout au même endroit.</p>
+        <div class="securite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><div><b>Vos données restent chez vous.</b> Mandaz fonctionne sur votre ordinateur, même sans Internet et sans nuage&nbsp;: vos dossiers clients y restent, et nous n'y avons jamais accès.</div></div>
         <p>
           <a class="btn" href="forfaits.html">Essayer gratuitement 30 jours</a>
           <a class="btn sec" href="#forfaits">Voir les forfaits</a>
@@ -111,7 +114,7 @@
         <ul class="garanties">
           <li>Aucune carte de crédit requise</li>
           <li>Aucune installation compliquée</li>
-          <li>Vos données restent chez vous</li>
+          <li>Annulable en tout temps</li>
         </ul>
       </div>
       <div class="capture pile"><img class="jauge" src="img/vente1-7f272e.jpg" alt="Jauge de la semaine Mandaz : 1&nbsp;480&nbsp;$ planifiés sur un objectif de 2&nbsp;000&nbsp;$"><img class="fact" src="img/vente2-ffc115.jpg" alt="Facture Mandaz avec rabais de paiement le jour même affiché en rouge"></div>
@@ -159,7 +162,7 @@
       <div class="carte"><div class="ico">🧾</div><h3>Des factures en quelques clics</h3><p>Vos numéros de TPS et de TVQ, la numérotation, les taxes calculées, une ligne pour le matériel, un lien de paiement. Impression en PDF, ou envoi par courriel avec la facture en pièce jointe (version Windows avec Outlook).</p></div>
       <div class="carte"><div class="ico">💰</div><h3>Soyez payé plus vite</h3><p>Offrez un rabais à certains clients s'ils paient la journée même : il apparaît en rouge sur la facture et dans le courriel. Dépôts, paiements partiels et factures en retard de plus de 30 jours sont suivis pour vous.</p></div>
       <div class="carte"><div class="ico">⭐</div><h3>La cote payeur de chaque client</h3><p>De 1 à 5 étoiles, manuelle ou calculée selon les délais de paiement. Vous savez d'un coup d'œil qui paie bien, et qui mérite un rappel.</p></div>
-      <div class="carte"><div class="ico">🔒</div><h3>Vos données restent chez vous</h3><p>Tout est enregistré sur votre ordinateur, rien n'est envoyé sur Internet. Copie de sécurité en un clic, exportation vers Excel au besoin.</p></div>
+      <div class="carte"><div class="ico">🔒</div><h3>Vos données restent chez vous</h3><p>Tout est enregistré sur votre ordinateur, jamais sur nos serveurs. Copie de sécurité en un clic, exportation vers Excel au besoin.</p></div>
     </div>
     <p class="note-ex" style="margin-top:22px;">Et aussi : taux horaire par mandat, par client ou pour toute l'entreprise · mandats récurrents · documents liés à chaque mandat · recherche rapide · interface et factures en français ou en anglais.</p>
   </div>
@@ -261,6 +264,7 @@
       <div>
         <h1>Less paperwork. More invoices paid.</h1>
         <p class="accroche">Mandaz is the mandate management software for self-employed professionals and small businesses: plan your week, track your time, invoice with GST and QST, and see who owes you what, all in one place.</p>
+        <div class="securite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><div><b>Your data stays with you.</b> Mandaz runs on your computer, even without Internet and with no cloud: your client files stay there, and we never have access to them.</div></div>
         <p>
           <a class="btn" href="forfaits.html?lang=en">Try it free for 30 days</a>
           <a class="btn sec" href="#plans">See the plans</a>
@@ -268,7 +272,7 @@
         <ul class="garanties">
           <li>No credit card required</li>
           <li>No complicated installation</li>
-          <li>Your data stays with you</li>
+          <li>Cancel anytime</li>
         </ul>
       </div>
       <div class="capture pile"><img class="jauge" src="img/vente4-2c3a2f.jpg" alt="Mandaz weekly gauge: $1,480 planned against a $2,000 goal"><img class="fact" src="img/vente5-247c98.jpg" alt="Mandaz invoice showing a same-day payment discount in red"></div>
@@ -316,7 +320,7 @@
       <div class="carte"><div class="ico">🧾</div><h3>Invoices in a few clicks</h3><p>Your GST and QST numbers, invoice numbering, taxes calculated, a line for materials, a payment link. Print to PDF, or send by email with the invoice attached (Windows version with Outlook).</p></div>
       <div class="carte"><div class="ico">💰</div><h3>Get paid faster</h3><p>Offer some clients a discount if they pay on the same day: it shows in red on the invoice and in the email. Deposits, partial payments and invoices overdue by more than 30 days are tracked for you.</p></div>
       <div class="carte"><div class="ico">⭐</div><h3>A payer rating for every client</h3><p>From 1 to 5 stars, set by hand or calculated from payment delays. You see at a glance who pays well and who deserves a reminder.</p></div>
-      <div class="carte"><div class="ico">🔒</div><h3>Your data stays with you</h3><p>Everything is saved on your computer and nothing is sent over the Internet. One-click backup, and export to Excel whenever you need it.</p></div>
+      <div class="carte"><div class="ico">🔒</div><h3>Your data stays with you</h3><p>Everything is saved on your computer, never on our servers. One-click backup, and export to Excel whenever you need it.</p></div>
     </div>
     <p class="note-ex" style="margin-top:22px;">Also: hourly rate per mandate, per client or for the whole business · recurring mandates · documents linked to each mandate · quick search · interface and invoices in English or French.</p>
   </div>
