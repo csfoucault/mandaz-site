@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mandaz — Forfaits et tarifs</title>
+<title>Mandaz — Forfaits et prix du logiciel de facturation</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2719%27 fill=%27%231F6B4A%27/%3E%3Cpath d=%27M11 21 L18 28 L30 13%27 fill=%27none%27 stroke=%27%23F4F6F5%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta name="description" content="Mandaz : le logiciel de gestion de mandats pour travailleurs autonomes. Planifiez vos revenus, priorisez les clients qui paient bien et facturez en quelques clics.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mandaz"><meta property="og:locale" content="fr_CA"><meta property="og:title" content="Mandaz — Forfaits et prix du logiciel de facturation"><meta property="og:description" content="Mandaz : le logiciel de gestion de mandats pour travailleurs autonomes. Planifiez vos revenus, priorisez les clients qui paient bien et facturez en quelques clics."><meta property="og:url" content="https://mandaz.ca/forfaits.html"><meta property="og:image" content="https://mandaz.ca/img/vente3-8eac89.jpg">
 <style>
   :root{
     --fond:#F4F6F5; --surface:#FFFFFF; --encre:#22302C; --encre2:#5A6B65;
@@ -94,6 +95,7 @@
   footer{text-align:center; color:var(--encre2); font-size:13px; padding:30px 0 40px;}
   @media (max-width:560px){ .prix{font-size:38px;} .intro .slogan{font-size:19px;} }
 </style>
+<script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr-CA","mainEntity":[{"@type":"Question","name":"Comment installer Mandaz sur Windows ?","acceptedAnswer":{"@type":"Answer","text":"Ouvrez le fichier d'installation téléchargé et suivez les étapes : choisissez la langue et le dossier, puis cliquez sur Installer. Un raccourci est ajouté sur le Bureau et dans le menu Démarrer. Mandaz n'est pas encore signé numériquement, alors un avertissement peut s'afficher. Dans le navigateur, choisissez « Conserver ». Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Votre essai de 30 jours démarre à la première ouverture. Mandaz demande Windows 10 ou 11, en version 64 bits."}},{"@type":"Question","name":"Que se passe-t-il à la fin de mon abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Vos données ne sont jamais supprimées. Le logiciel se verrouille jusqu'au renouvellement, puis tout reprend exactement où vous l'aviez laissé."}},{"@type":"Question","name":"Où sont mes données ?","acceptedAnswer":{"@type":"Answer","text":"Sur votre ordinateur, dans votre dossier Documents. Vos données ne sont envoyées sur aucun serveur, ce qui simplifie aussi la confidentialité de vos clients."}},{"@type":"Question","name":"Faut-il une connexion Internet ?","acceptedAnswer":{"@type":"Answer","text":"Non, Mandaz fonctionne hors ligne. Une connexion sert seulement à envoyer vos courriels et à vérifier les mises à jour."}},{"@type":"Question","name":"Sur quoi fonctionne Mandaz ?","acceptedAnswer":{"@type":"Answer","text":"Sur Windows (application Mandaz.exe) ou dans votre navigateur. L'envoi de factures en pièce jointe par Outlook est offert dans la version Windows."}},{"@type":"Question","name":"Pourquoi le paiement apparaît-il au nom de CS Foucault ?","acceptedAnswer":{"@type":"Answer","text":"Mandaz est un produit de CS Foucault, l'entreprise de comptabilité de Stéphane Foucault, à Saint-Sixte (Québec). C'est le nom qui apparaît sur la page de paiement et sur votre reçu."}},{"@type":"Question","name":"Comment obtenir ma clé de licence ?","acceptedAnswer":{"@type":"Answer","text":"Après votre paiement, vous recevez votre clé par courriel. Vous la collez dans la section « Licence » de l'onglet « Mon entreprise »."}},{"@type":"Question","name":"Puis-je changer de forfait ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Passez du mensuel à l'annuel (ou l'inverse) à votre prochain renouvellement."}}]}</script>
 </head>
 <body>
 
@@ -103,7 +105,7 @@
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <b>Mandaz</b>
     </a>
-    <a class="retour" id="t-retour" href="index.html"></a>
+    <a class="retour" id="t-retour" href="index.html"><!--p-->← Retour à l'accueil<!--/p--></a>
     <div class="langue" role="group" aria-label="Langue / Language">
       <button id="lg-fr" class="actif" type="button">FR</button>
       <button id="lg-en" type="button">EN</button>
@@ -111,37 +113,59 @@
   </div>
 
   <header class="intro">
-    <h1 id="t-titre"></h1>
-    <p class="slogan" id="t-slogan"></p>
-    <p class="texte" id="t-intro"></p>
+    <h1 id="t-titre"><!--p-->Vos mandats, de A à Z.<!--/p--></h1>
+    <p class="slogan" id="t-slogan"><!--p-->Chaque mandat compte.<!--/p--></p>
+    <p class="texte" id="t-intro"><!--p-->Le logiciel de gestion de mandats pour travailleurs autonomes et petites entreprises : planifiez vos revenus de la semaine, mettez en priorité les clients qui paient bien et facturez en quelques clics.<!--/p--></p>
   </header>
 
   <div class="selecteurs">
-    <div class="bascule" id="sel-edition" role="group"></div>
+    <div class="bascule" id="sel-edition" role="group"><!--p--><button type="button" data-ed="metiers" class="actif">Tous les métiers</button><button type="button" data-ed="comptable" class="">Comptables et fiscalistes</button><!--/p--></div>
   </div>
 
-  <div class="forfaits" id="forfaits"></div>
-  <p class="petit-texte" id="t-notes" style="margin-top:14px;"></p>
-  <p class="petit-texte" style="margin-top:4px;"><a id="t-gerer" href="https://billing.stripe.com/p/login/8x2cN5aX86MX1x6fIbe3e00"></a> · <a id="t-cond" href="conditions.html"></a></p>
+  <div class="forfaits" id="forfaits"><!--p-->
+    <div class="forfait">
+      <h3>Essai gratuit</h3><p class="sous">Essayez tout, sans engagement.</p>
+      <div class="prix">0 $</div>
+      <div class="equiv">pendant 30 jours</div>
+      <a class="btn contour" href="essai.html?ed=metiers">Télécharger l'essai</a>
+      <p class="petit-texte">Aucune carte de crédit requise</p>
+    </div>
+    <div class="forfait">
+      <h3>Mensuel</h3><p class="sous">Flexible, sans engagement. Annulez quand vous voulez.</p>
+      <div class="prix">12 $ <small>/ mois</small></div>
+      <div class="equiv"></div>
+      <a class="btn contour" href="https://buy.stripe.com/fZu14n6GS7R1b7G9jNe3e0f">S'abonner au mensuel</a>
+      <p class="petit-texte"></p>
+    </div>
+    <div class="forfait vedette">
+      <span class="ruban">Le meilleur prix</span>
+      <h3>Annuel</h3><p class="sous">Pour les utilisateurs réguliers.</p>
+      <div class="prix">99 $ <small>/ an</small></div>
+      <div class="equiv">soit 8,25 $ par mois — <b>économisez 31 %</b></div>
+      <a class="btn" href="https://buy.stripe.com/5kQcN59T40oz1x6eE7e3e0j">S'abonner à l'année</a>
+      <p class="petit-texte"></p>
+    </div><!--/p--></div>
+  <p class="petit-texte" id="t-notes" style="margin-top:14px;"><!--p-->Prix en dollars canadiens, TPS et TVQ en sus. Mises à jour incluses. Renouvellement automatique, annulable en tout temps.<!--/p--></p>
+  <p class="petit-texte" style="margin-top:4px;"><a id="t-gerer" href="https://billing.stripe.com/p/login/8x2cN5aX86MX1x6fIbe3e00"><!--p-->Gérer ou annuler mon abonnement<!--/p--></a> · <a id="t-cond" href="conditions.html"><!--p-->Conditions et confidentialité<!--/p--></a></p>
 
   <section>
-    <h2 class="titre" id="t-fonctions-titre"></h2>
-    <p class="lead" id="t-fonctions-lead"></p>
-    <div class="fonctions" id="fonctions"></div>
+    <h2 class="titre" id="t-fonctions-titre"><!--p-->Tout ce qu'il faut pour gérer vos mandats<!--/p--></h2>
+    <p class="lead" id="t-fonctions-lead"><!--p-->Un seul outil, du premier appel du client jusqu'au paiement de la facture.<!--/p--></p>
+    <div class="fonctions" id="fonctions"><!--p--><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Planificateur hebdomadaire</h4><p>Fixez votre objectif de revenus et voyez d'un coup d'œil si la semaine est pleine.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Clients classés par fiabilité</h4><p>Une cote de 1 à 5 étoiles selon la rapidité de paiement : priorisez les clients qui paient bien.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Chronomètre par mandat</h4><p>Facturez à l'heure ou à forfait, avec un taux horaire par entreprise, par client ou par mandat.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Factures avec TPS et TVQ</h4><p>Acomptes, paiements partiels, ligne supplémentaire et registre de toutes vos factures.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Rabais de paiement rapide</h4><p>Offrez un rabais si la facture est payée le jour même, avec la mention en rouge sur la facture.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Factures en français ou en anglais</h4><p>La langue de la facture est choisie client par client, et l'interface est bilingue.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Mandats récurrents</h4><p>Hebdomadaire, mensuel, trimestriel ou annuel : le mandat se recrée tout seul à la bonne date.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Envoi par Outlook (Windows)</h4><p>La facture part en PDF joint avec un message prêt à envoyer. Une copie est sauvegardée automatiquement.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Anniversaires de vos clients</h4><p>Un rappel et un petit mot prêt à envoyer, avec ajout à votre agenda.</p></div></div><div class="fonction"><span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div><h4>Vos données chez vous</h4><p>Pas de compte à créer et pas de serveur : tout reste sur votre ordinateur, avec une sauvegarde en un clic.</p></div></div><!--/p--></div>
   </section>
 
   <section>
-    <h2 class="titre" id="t-faq-titre"></h2>
-    <div class="faq" id="faq" style="margin-top:20px;"></div>
+    <h2 class="titre" id="t-faq-titre"><!--p-->Questions fréquentes<!--/p--></h2>
+    <div class="faq" id="faq" style="margin-top:20px;"><!--p--><details><summary>Comment installer Mandaz sur Windows ?</summary><p>Ouvrez le fichier d'installation téléchargé et suivez les étapes : choisissez la langue et le dossier, puis cliquez sur Installer. Un raccourci est ajouté sur le Bureau et dans le menu Démarrer. Mandaz n'est pas encore signé numériquement, alors un avertissement peut s'afficher. Dans le navigateur, choisissez « Conserver ». Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ». Votre essai de 30 jours démarre à la première ouverture. Mandaz demande Windows 10 ou 11, en version 64 bits.</p></details><details><summary>Que se passe-t-il à la fin de mon abonnement ?</summary><p>Vos données ne sont jamais supprimées. Le logiciel se verrouille jusqu'au renouvellement, puis tout reprend exactement où vous l'aviez laissé.</p></details><details><summary>Où sont mes données ?</summary><p>Sur votre ordinateur, dans votre dossier Documents. Vos données ne sont envoyées sur aucun serveur, ce qui simplifie aussi la confidentialité de vos clients.</p></details><details><summary>Faut-il une connexion Internet ?</summary><p>Non, Mandaz fonctionne hors ligne. Une connexion sert seulement à envoyer vos courriels et à vérifier les mises à jour.</p></details><details><summary>Sur quoi fonctionne Mandaz ?</summary><p>Sur Windows (application Mandaz.exe) ou dans votre navigateur. L'envoi de factures en pièce jointe par Outlook est offert dans la version Windows.</p></details><details><summary>Pourquoi le paiement apparaît-il au nom de CS Foucault ?</summary><p>Mandaz est un produit de CS Foucault, l'entreprise de comptabilité de Stéphane Foucault, à Saint-Sixte (Québec). C'est le nom qui apparaît sur la page de paiement et sur votre reçu.</p></details><details><summary>Comment obtenir ma clé de licence ?</summary><p>Après votre paiement, vous recevez votre clé par courriel. Vous la collez dans la section « Licence » de l'onglet « Mon entreprise ».</p></details><details><summary>Puis-je changer de forfait ?</summary><p>Oui. Passez du mensuel à l'annuel (ou l'inverse) à votre prochain renouvellement.</p></details><!--/p--></div>
   </section>
 
   <div class="final">
-    <h2 id="t-final-titre"></h2>
-    <p id="t-final-texte"></p>
-    <a id="lien-final" href="#"></a>
+    <h2 id="t-final-titre"><!--p-->Prêt à essayer Mandaz ?<!--/p--></h2>
+    <p id="t-final-texte"><!--p-->30 jours gratuits, sans carte de crédit. Vos données restent intactes si vous continuez.<!--/p--></p>
+    <a id="lien-final" href="essai.html"><!--p-->Commencer l'essai gratuit<!--/p--></a>
   </div>
 
-  <footer><a class="pied-logo" id="pied-accueil" href="index.html"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-0px"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="t-pied-nom">Mandaz</span></a><div id="t-pied" style="margin-top:6px"></div><a id="t-cond2" href="conditions.html" style="color:inherit"></a></footer>
+  <footer><a class="pied-logo" id="pied-accueil" href="index.html"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="vertical-align:-0px"><circle cx="20" cy="20" r="19" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F4F6F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="t-pied-nom">Mandaz</span></a><div id="t-pied" style="margin-top:6px"><!--p-->© Mandaz, un produit de CS Foucault · Fait au Québec · Des questions ? Écrivez-nous à info@mandaz.ca<!--/p--></div><a id="t-cond2" href="conditions.html" style="color:inherit"><!--p-->Conditions et confidentialité<!--/p--></a></footer>
 </div>
 
 <script>
@@ -271,7 +295,7 @@ const COCHE = '<span class="coche"><svg viewBox="0 0 16 16" aria-hidden="true"><
 function rendre(){
   const T = TXT[langue], E = REGLAGES.editions[edition];
   document.documentElement.lang = langue;
-  document.title = "Mandaz — " + (langue==="fr" ? "Forfaits et tarifs" : "Plans and pricing");
+  document.title = "Mandaz — " + (langue==="fr" ? "Forfaits et prix du logiciel de facturation" : "Plans and pricing");
   $("lg-fr").classList.toggle("actif", langue==="fr"); $("lg-en").classList.toggle("actif", langue==="en");
   $("t-titre").textContent = T.titre; $("t-slogan").textContent = T.slogan; $("t-intro").textContent = T.intro;
 
@@ -327,6 +351,7 @@ $("lg-fr").addEventListener("click", () => { langue = "fr"; rendre(); });
 $("lg-en").addEventListener("click", () => { langue = "en"; rendre(); });
 $("sel-edition").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ edition = b.dataset.ed; rendre(); } });
 rendre();
+{ const c = document.createElement("link"); c.rel = "canonical"; c.href = "https://mandaz.ca/forfaits.html" + (langue==="en" ? "?lang=en" : ""); document.head.appendChild(c); }
 </script>
 </body>
 </html>
