@@ -66,7 +66,7 @@
   <svg width="54" height="54" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1F6B4A"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div><h1>Mandaz</h1><p>Vos mandats, de A à Z. — Guide de démarrage rapide</p></div>
 </header>
-<p class="version">Version 5.12 · Éditions Métiers et Comptable · Les captures d'écran proviennent de l'édition Métiers.</p>
+<p class="version">Version 5.13 · Éditions Métiers et Comptable · Les captures d'écran proviennent de l'édition Métiers.</p>
 
 <p>Mandaz sert à planifier vos mandats de la semaine, mesurer votre temps, facturer avec TPS et TVQ et suivre les paiements. Vos données restent sur votre ordinateur : rien n'est envoyé sur Internet.</p>
 
@@ -114,7 +114,7 @@
   <tr><td>Planificateur</td><td>Objectif de la semaine, suggestions de mandats, chrono et « Travail rapide » pour un dépannage sans créer de mandat complet.</td></tr>
   <tr><td>Mandats</td><td>Liste de tous les mandats, avec filtres par statut et par client. Chaque ligne a ses boutons : Facturer, Paiement reçu, Modifier, Supprimer.</td></tr>
   <tr><td>Factures</td><td>Registre de toutes les factures émises, avec les taxes perçues et l'état des paiements. Le bouton Modifier corrige une facture déjà produite. Exportable en CSV.</td></tr>
-  <tr><td>Clients</td><td>Fiches clients, cote payeur de 1 à 5 étoiles (manuelle ou calculée selon les délais de paiement).</td></tr>
+  <tr><td>Clients</td><td>Fiches clients, cote payeur de 1 à 5 étoiles (manuelle ou calculée selon les délais de paiement) et état de compte à imprimer ou à envoyer.</td></tr>
   <tr><td>Mon entreprise</td><td>Profil de l'entreprise, taxes, numérotation des factures et licence.</td></tr>
   <tr><td>Sauvegarde</td><td>Copie de sécurité (JSON), importation d'une copie et exportation des mandats vers Excel (CSV).</td></tr>
   <tr><td>Anniversaires</td><td>Dates de naissance de vos clients et de contacts externes, avec importation CSV.</td></tr>
@@ -132,6 +132,8 @@
   <li><strong>Envoi :</strong> le bouton <strong>✉ Envoyer par courriel</strong> prépare le message au client. Dans la version Windows, Outlook s'ouvre avec la facture en pièce jointe PDF, et une copie est gardée dans le dossier <code>Documents\Mandaz-Metiers\Factures</code> (<code>Documents\Mandaz\Factures</code> pour l'édition Comptable). Dans la version navigateur, vous pouvez utiliser <strong>Imprimer / Enregistrer en PDF</strong>.</li>
   <li><strong>Modifier une facture :</strong> dans l'onglet <strong>Factures</strong>, cliquez sur <strong>Modifier</strong>. Le numéro reste le même, un nouveau PDF est enregistré et les versions précédentes restent accessibles dans le registre. Si le client a déjà reçu la facture, gardez la case qui indique qu'il s'agit d'une version modifiée et envoyez-lui la nouvelle version.</li>
   <li><strong>Dépôt ou paiement partiel :</strong> avec <strong>Dépôt reçu</strong> ou <strong>Paiement reçu</strong>, le montant est déduit du solde. Un mandat facturé depuis plus de 30 jours sans paiement est signalé en rouge.</li>
+  <li><strong>Frais de carte (Stripe, etc.) :</strong> dans <strong>Paiement reçu</strong>, choisissez « Carte de crédit ». Mandaz calcule les frais et le montant déposé selon le taux réglé dans « Mon entreprise » ; corrigez-les au besoin. La facture reste payée au complet et le client ne voit pas ces frais. Pour un paiement déjà noté, cliquez sur <strong>Frais de carte</strong> dans le registre des factures.</li>
+  <li><strong>État de compte :</strong> dans l'onglet <strong>Clients</strong>, cliquez sur <strong>État de compte</strong>. Choisissez les factures à payer, ou toutes les factures et tous les paiements d'une période, puis imprimez-le, enregistrez-le en PDF ou envoyez-le par courriel.</li>
 </ul>
 
 <h2>5. Bon à savoir</h2>
