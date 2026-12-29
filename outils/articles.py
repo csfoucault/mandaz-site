@@ -99,6 +99,9 @@ logo=re.search(r'<svg.*?</svg>',open('essai.html',encoding='utf-8').read().split
 def typo(s):
     s=re.sub(r'(?<=[\d]) (?=[$%])','\u00a0',s); s=re.sub(r'(?<=\d) (?=\d{3}(?!\d))','\u00a0',s)
     return re.sub(r' (?=[?!:;»](?:\s|<|$))','\u00a0',s).replace('« ','«\u00a0')
+# Lien partenaire Jotform (programme Agence) : ne jamais afficher le taux ou le montant des commissions
+JOTFORM=typo('''
+<section><h2>Besoin d'un formulaire en ligne ?</h2><p>Pour recevoir des demandes de soumission ou des inscriptions, j'utilise Jotform. C'est d'ailleurs l'outil derrière le formulaire d'essai de Mandaz.</p><p><a href="https://www.jotform.com/?partner=csfoucault" target="_blank" rel="sponsored noopener">Découvrir Jotform</a></p><p class="petit">Je suis partenaire de Jotform et je peux être rémunéré si vous vous abonnez à partir de ce lien.</p></section>''')
 for a in A:
     u=U+a['f']; img=U+'img/vente3-8eac89.jpg'
     ld={"@context":"https://schema.org","@type":"Article","headline":a['t'],"description":a['d'],"inLanguage":"fr-CA","datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":u,"image":img,
@@ -119,7 +122,7 @@ for a in A:
 <p class="petit">Par Stéphane Foucault, comptable en pratique depuis 2006 et concepteur de Mandaz · 28 décembre 2026</p>
 {typo(a['b'])}</article>
 <section class="essai"><h2>Essayez Mandaz gratuitement</h2><p>30 jours, sans carte de crédit. Vos données restent sur votre ordinateur.</p><a class="btn" href="essai.html">Commencer l'essai gratuit</a></section>
-<section><h2>À lire aussi</h2><ul>{autres}</ul></section>
+<section><h2>À lire aussi</h2><ul>{autres}</ul></section>{JOTFORM if a['f'].startswith('logiciel-facturation') else ''}
 <footer class="petit">Mandaz, un produit de CS Foucault, Saint-Sixte (Québec) · <a href="mailto:info@mandaz.ca">info@mandaz.ca</a> · <a href="conditions.html">Conditions et confidentialité</a></footer>
 </main></body></html>
 '''
